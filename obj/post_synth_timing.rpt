@@ -1,0 +1,93 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
+| Date         : Fri Nov 20 14:33:04 2026
+| Host         : eecs-digital-02 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -file obj/post_synth_timing.rpt
+| Design       : top_level
+| Device       : 7s50-csga324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             8.924ns  (required time - arrival time)
+  Source:                 vsg/v_count_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            tmds_blue/cnt_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             clk_pixel_cw_hdmi
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.468ns  (clk_pixel_cw_hdmi rise@13.468ns - clk_pixel_cw_hdmi rise@0.000ns)
+  Data Path Delay:        3.756ns  (logic 0.999ns (26.597%)  route 2.757ns (73.403%))
+  Logic Levels:           3  (LUT2=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -2.578ns = ( 10.890 - 13.468 ) 
+    Source Clock Delay      (SCD):    -2.892ns
+    Clock Pessimism Removal (CPR):    -0.459ns
+  Clock Uncertainty:      0.210ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.414ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pixel_cw_hdmi rise edge)
+                                                      0.000     0.000 r  
+    N15                                               0.000     0.000 r  clk_100mhz (IN)
+                         net (fo=0)                   0.000     0.000    wizard_migcam/clk_100mhz
+    N15                  IBUF (Prop_ibuf_I_O)         1.440     1.440 r  wizard_migcam/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.584     2.024    wizard_migcam/clk_in1_cw_fast
+                         PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -6.612    -4.587 r  wizard_migcam/plle2_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.800    -3.788    wizard_migcam/clk_100_cw_fast
+                         BUFG (Prop_bufg_I_O)         0.096    -3.692 r  wizard_migcam/clkout1_buf/O
+                         net (fo=1, unplaced)         0.584    -3.108    wizard_hdmi/clk_100
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.480    -4.587 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.800    -3.788    wizard_hdmi/clk_pixel_cw_hdmi
+                         BUFG (Prop_bufg_I_O)         0.096    -3.692 r  wizard_hdmi/clkout1_buf/O
+                         net (fo=54, unplaced)        0.800    -2.892    vsg/clk_pixel
+                         FDRE                                         r  vsg/v_count_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456    -2.436 r  vsg/v_count_reg[9]/Q
+                         net (fo=4, unplaced)         0.989    -1.447    vsg/v_count_reg_n_0_[9]
+                         LUT6 (Prop_lut6_I0_O)        0.295    -1.152 r  vsg/tmds[8]_i_2/O
+                         net (fo=1, unplaced)         0.449    -0.703    vsg/tmds[8]_i_2_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124    -0.579 r  vsg/tmds[8]_i_1__0/O
+                         net (fo=11, unplaced)        0.495    -0.084    vsg/cnt_reg[4][0]
+                         LUT2 (Prop_lut2_I1_O)        0.124     0.040 r  vsg/cnt[4]_i_1/O
+                         net (fo=12, unplaced)        0.824     0.864    tmds_blue/SR[0]
+                         FDRE                                         r  tmds_blue/cnt_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pixel_cw_hdmi rise edge)
+                                                     13.468    13.468 r  
+    N15                                               0.000    13.468 r  clk_100mhz (IN)
+                         net (fo=0)                   0.000    13.468    wizard_migcam/clk_100mhz
+    N15                  IBUF (Prop_ibuf_I_O)         1.370    14.838 r  wizard_migcam/clkin1_ibufg/O
+                         net (fo=1, unplaced)         0.439    15.277    wizard_migcam/clk_in1_cw_fast
+                         PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -5.893     9.384 r  wizard_migcam/plle2_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.760    10.144    wizard_migcam/clk_100_cw_fast
+                         BUFG (Prop_bufg_I_O)         0.091    10.235 r  wizard_migcam/clkout1_buf/O
+                         net (fo=1, unplaced)         0.439    10.674    wizard_hdmi/clk_100
+                         MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.290     9.384 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, unplaced)         0.760    10.144    wizard_hdmi/clk_pixel_cw_hdmi
+                         BUFG (Prop_bufg_I_O)         0.091    10.235 r  wizard_hdmi/clkout1_buf/O
+                         net (fo=54, unplaced)        0.655    10.890    tmds_blue/clk_pixel
+                         FDRE                                         r  tmds_blue/cnt_reg[1]/C
+                         clock pessimism             -0.459    10.431    
+                         clock uncertainty           -0.210    10.221    
+                         FDRE (Setup_fdre_C_R)       -0.433     9.788    tmds_blue/cnt_reg[1]
+  -------------------------------------------------------------------
+                         required time                          9.788    
+                         arrival time                          -0.864    
+  -------------------------------------------------------------------
+                         slack                                  8.924    
+
+
+
+
