@@ -64,7 +64,7 @@ async def check_frame(dut, sample):
 
 
 @cocotb.test()
-async def first_test(dut):
+async def test_one(dut):
     # constant input to see the window shape
     cocotb.start_soon(generate_clock(dut.clk))
     await reset(dut)
@@ -73,7 +73,7 @@ async def first_test(dut):
 
 
 @cocotb.test()
-async def second_test(dut):
+async def test_two(dut):
     # stop the output, then let the waiting samples through
     cocotb.start_soon(generate_clock(dut.clk))
     await reset(dut)
@@ -106,20 +106,25 @@ async def second_test(dut):
 
 
 @cocotb.test()
-async def third_test(dut):
+async def test_three(dut):
     # reset with samples still waiting, then start a new frame
     cocotb.start_soon(generate_clock(dut.clk))
     await reset(dut)
+    
     dut.sample_in.value = 12345
     dut.sample_valid.value = 1
+    
     for _ in range(4):
         await FallingEdge(dut.clk)
+        
     assert int(dut.tvalid.value) == 1
     await reset(dut)
     dut.tready.value = 1
+    
     for _ in range(10):
         await FallingEdge(dut.clk)
         assert int(dut.tvalid.value) == 0, "old sample after reset"
+        
     await check_frame(dut, 10000)
 
 
