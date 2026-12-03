@@ -1,5 +1,5 @@
 module spectrum_bars #(
-    parameter SHIFT = 38 // experiment with this value later
+    parameter SHIFT = 29
 ) (
     input wire clk,
     input wire rst,
@@ -27,15 +27,15 @@ module spectrum_bars #(
             bar_index <= 0;
             bar_height <= 0;
             bar_valid <= 0;
-        end 
-        
+        end
+
         else if (advance) begin
             bar_valid <= 0;
 
             if (power_valid && bin_in >= 1 && bin_in <= 64) begin
                 bar_index <= bin_in - 1'b1;
                 bar_valid <= 1;
-                
+
                 if (scaled_power > 255) begin
                     bar_height <= 8'd255;
                 end else begin

@@ -1,13 +1,13 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Dec  3 13:26:47 2026
-| Host         : eecs-digital-05 running 64-bit Ubuntu 24.04.3 LTS
+| Date         : Thu Dec  3 15:23:44 2026
+| Host         : eecs-digital-02 running 64-bit Ubuntu 24.04.5 LTS
 | Command      : report_utilization -file obj/post_place_util_hierarchical.rpt -hierarchical -hierarchical_depth 4 -hierarchical_min_primitive_count 0
 | Design       : top_level
 | Device       : xc7s50csga324-1
 | Speed File   : -1
-| Design State : Fully Placed
+| Design State : Physopt postPlace
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Utilization Design Information
@@ -19,24 +19,57 @@ Table of Contents
 1. Utilization by Hierarchy
 ---------------------------
 
-+-----------------+--------------------+------------+------------+---------+------+-----+--------+--------+------------+
-|     Instance    |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
-+-----------------+--------------------+------------+------------+---------+------+-----+--------+--------+------------+
-| top_level       |              (top) |        224 |        224 |       0 |    0 | 884 |      0 |      0 |          1 |
-|   (top_level)   |              (top) |          0 |          0 |       0 |    0 |   3 |      0 |      0 |          0 |
-|   blue_ser      |    tmds_serializer |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
-|   green_ser     |  tmds_serializer_0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
-|   red_ser       |  tmds_serializer_1 |          1 |          1 |       0 |    0 |   1 |      0 |      0 |          0 |
-|   render        | bar_graph_renderer |          9 |          9 |       0 |    0 |  20 |      0 |      0 |          1 |
-|   stim          |       bar_stim_gen |         61 |         61 |       0 |    0 |  47 |      0 |      0 |          0 |
-|   store         |          bar_store |        111 |        111 |       0 |    0 | 768 |      0 |      0 |          0 |
-|   tmds_blue     |       tmds_encoder |          2 |          2 |       0 |    0 |  10 |      0 |      0 |          0 |
-|   tmds_green    |     tmds_encoder_2 |          3 |          3 |       0 |    0 |   7 |      0 |      0 |          0 |
-|   tmds_red      |     tmds_encoder_3 |          3 |          3 |       0 |    0 |   7 |      0 |      0 |          0 |
-|   vsg           |      video_sig_gen |         35 |         35 |       0 |    0 |  21 |      0 |      0 |          0 |
-|   wizard_hdmi   |    cw_hdmi_clk_wiz |          1 |          1 |       0 |    0 |   0 |      0 |      0 |          0 |
-|   wizard_migcam |    cw_fast_clk_wiz |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
-+-----------------+--------------------+------------+------------+---------+------+-----+--------+--------+------------+
++------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                    Instance                    |               Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| top_level                                      |                              (top) |       1582 |       1362 |       0 |  220 | 3233 |      0 |      8 |         14 |
+|   (top_level)                                  |                              (top) |          2 |          2 |       0 |    0 |    8 |      0 |      0 |          0 |
+|   bars                                         |                      spectrum_bars |          0 |          0 |       0 |    0 |   15 |      0 |      0 |          0 |
+|   blue_ser                                     |                    tmds_serializer |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   cdc                                          |                 audio_to_video_cdc |        177 |        177 |       0 |    0 |  227 |      0 |      1 |          0 |
+|     (cdc)                                      |                 audio_to_video_cdc |         40 |         40 |       0 |    0 |   15 |      0 |      0 |          0 |
+|     cdc_fifo                                   |                     xpm_fifo_async |        137 |        137 |       0 |    0 |  212 |      0 |      1 |          0 |
+|       (cdc_fifo)                               |                     xpm_fifo_async |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       gnuram_async_fifo.xpm_fifo_base_inst     |                      xpm_fifo_base |        137 |        137 |       0 |    0 |  212 |      0 |      1 |          0 |
+|         (gnuram_async_fifo.xpm_fifo_base_inst) |                      xpm_fifo_base |          2 |          2 |       0 |    0 |   36 |      0 |      0 |          0 |
+|         gen_cdc_pntr.rd_pntr_cdc_dc_inst       |       xpm_cdc_gray__parameterized0 |         11 |         11 |       0 |    0 |   24 |      0 |      0 |          0 |
+|         gen_cdc_pntr.rd_pntr_cdc_inst          |                       xpm_cdc_gray |          9 |          9 |       0 |    0 |   21 |      0 |      0 |          0 |
+|         gen_cdc_pntr.rpw_gray_reg              |                   xpm_fifo_reg_vec |          6 |          6 |       0 |    0 |    7 |      0 |      0 |          0 |
+|         gen_cdc_pntr.rpw_gray_reg_dc           |   xpm_fifo_reg_vec__parameterized0 |          0 |          0 |       0 |    0 |    8 |      0 |      0 |          0 |
+|         gen_cdc_pntr.wpr_gray_reg              |                 xpm_fifo_reg_vec_4 |          2 |          2 |       0 |    0 |    7 |      0 |      0 |          0 |
+|         gen_cdc_pntr.wpr_gray_reg_dc           | xpm_fifo_reg_vec__parameterized0_5 |          8 |          8 |       0 |    0 |    8 |      0 |      0 |          0 |
+|         gen_cdc_pntr.wr_pntr_cdc_dc_inst       |    xpm_cdc_gray__parameterized0__1 |         11 |         11 |       0 |    0 |   24 |      0 |      0 |          0 |
+|         gen_cdc_pntr.wr_pntr_cdc_inst          |                    xpm_cdc_gray__1 |          9 |          9 |       0 |    0 |   21 |      0 |      0 |          0 |
+|         gen_sdpram.xpm_memory_base_inst        |                    xpm_memory_base |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|         rdp_inst                               |                   xpm_counter_updn |         16 |         16 |       0 |    0 |    8 |      0 |      0 |          0 |
+|         rdpp1_inst                             |   xpm_counter_updn__parameterized0 |          8 |          8 |       0 |    0 |    7 |      0 |      0 |          0 |
+|         rst_d1_inst                            |                   xpm_fifo_reg_bit |          3 |          3 |       0 |    0 |    1 |      0 |      0 |          0 |
+|         wrp_inst                               |                 xpm_counter_updn_6 |         16 |         16 |       0 |    0 |    8 |      0 |      0 |          0 |
+|         wrpp1_inst                             | xpm_counter_updn__parameterized0_7 |         13 |         13 |       0 |    0 |    7 |      0 |      0 |          0 |
+|         wrpp2_inst                             |   xpm_counter_updn__parameterized1 |          6 |          6 |       0 |    0 |    7 |      0 |      0 |          0 |
+|         xpm_fifo_rst_inst                      |                       xpm_fifo_rst |         17 |         17 |       0 |    0 |   18 |      0 |      0 |          0 |
+|   fft                                          |                      fft_processor |        959 |        740 |       0 |  219 | 1637 |      0 |      5 |          6 |
+|     (fft)                                      |                      fft_processor |        143 |        143 |       0 |    0 |    4 |      0 |      0 |          0 |
+|     fft                                        |                             xfft_0 |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
+|       U0                                       |                 xfft_0xfft_v9_1_14 |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
+|         i_synth                                |             xfft_0xfft_v9_1_14_viv |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
+|   green_ser                                    |                  tmds_serializer_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   i2s                                          |                             i2s_rx |          8 |          8 |       0 |    0 |   53 |      0 |      0 |          0 |
+|   mag                                          |              fft_magnitude_squared |        206 |        206 |       0 |    0 |  156 |      0 |      0 |          6 |
+|   red_ser                                      |                  tmds_serializer_1 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|   render                                       |                 bar_graph_renderer |          9 |          9 |       0 |    0 |   24 |      0 |      0 |          1 |
+|   sbuf                                         |                      sample_buffer |         25 |         25 |       0 |    0 |   25 |      0 |      1 |          0 |
+|   store                                        |                          bar_store |        142 |        142 |       0 |    0 | 1024 |      0 |      0 |          0 |
+|   tmds_blue                                    |                       tmds_encoder |          3 |          3 |       0 |    0 |   10 |      0 |      0 |          0 |
+|   tmds_green                                   |                     tmds_encoder_2 |          3 |          3 |       0 |    0 |    7 |      0 |      0 |          0 |
+|   tmds_red                                     |                     tmds_encoder_3 |          3 |          3 |       0 |    0 |    7 |      0 |      0 |          0 |
+|   vsg                                          |                      video_sig_gen |         35 |         35 |       0 |    0 |   21 |      0 |      0 |          0 |
+|   window                                       |                       window_apply |         10 |          9 |       0 |    1 |   18 |      0 |      1 |          1 |
+|     (window)                                   |                       window_apply |          9 |          8 |       0 |    1 |   15 |      0 |      0 |          1 |
+|     window_rom                                 |  xilinx_single_port_ram_read_first |          1 |          1 |       0 |    0 |    3 |      0 |      1 |          0 |
+|   wizard_hdmi                                  |                    cw_hdmi_clk_wiz |          1 |          1 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   wizard_migcam                                |                    cw_fast_clk_wiz |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
++------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
 * Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
 
 
