@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date             : Fri Nov 20 14:33:13 2026
-| Host             : eecs-digital-02 running 64-bit Ubuntu 24.04.5 LTS
+| Date             : Thu Dec  3 13:26:54 2026
+| Host             : eecs-digital-05 running 64-bit Ubuntu 24.04.3 LTS
 | Command          : report_power -file obj/post_route_power.rpt
 | Design           : top_level
 | Device           : xc7s50csga324-1
@@ -30,7 +30,7 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.422        |
+| Total On-Chip Power (W)  | 0.423        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
 | Dynamic (W)              | 0.350        |
@@ -52,17 +52,20 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.003 |        9 |       --- |             --- |
-| Slice Logic    |    <0.001 |      130 |       --- |             --- |
-|   LUT as Logic |    <0.001 |       39 |     32600 |            0.12 |
-|   Register     |    <0.001 |       48 |     65200 |            0.07 |
-|   Others       |     0.000 |       19 |       --- |             --- |
-| Signals        |    <0.001 |       89 |       --- |             --- |
+| Clocks         |     0.004 |        8 |       --- |             --- |
+| Slice Logic    |    <0.001 |     1273 |       --- |             --- |
+|   LUT as Logic |    <0.001 |      224 |     32600 |            0.69 |
+|   Register     |    <0.001 |      884 |     65200 |            1.36 |
+|   F7/F8 Muxes  |    <0.001 |       60 |     32600 |            0.18 |
+|   CARRY4       |    <0.001 |       10 |      8150 |            0.12 |
+|   Others       |     0.000 |       25 |       --- |             --- |
+| Signals        |     0.001 |     1084 |       --- |             --- |
 | MMCM           |     0.105 |        1 |         5 |           20.00 |
 | PLL            |     0.101 |        1 |         5 |           20.00 |
-| I/O            |     0.141 |       55 |       210 |           26.19 |
+| DSPs           |    <0.001 |        1 |       120 |            0.83 |
+| I/O            |     0.138 |       54 |       210 |           25.71 |
 | Static Power   |     0.072 |          |           |                 |
-| Total          |     0.422 |          |           |                 |
+| Total          |     0.423 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -72,9 +75,9 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.021 |       0.011 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.024 |       0.014 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.124 |       0.111 |      0.013 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.043 |       0.042 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.042 |       0.041 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -129,7 +132,6 @@ Table of Contents
 | clk_100_cw_fast   | wizard_migcam/clk_100_cw_fast  |            10.0 |
 | clk_pixel_cw_hdmi | wizard_hdmi/clk_pixel_cw_hdmi  |            13.5 |
 | clk_tmds_cw_hdmi  | wizard_hdmi/clk_tmds_cw_hdmi   |             2.7 |
-| clk_xc_cw_fast    | wizard_migcam/clk_xc_cw_fast   |            40.0 |
 | clkfbout_cw_fast  | wizard_migcam/clkfbout_cw_fast |            10.0 |
 | clkfbout_cw_hdmi  | wizard_hdmi/clkfbout_cw_hdmi   |            50.0 |
 | gclk              | clk_100mhz                     |            10.0 |
@@ -146,6 +148,7 @@ Table of Contents
 | Name            | Power (W) |
 +-----------------+-----------+
 | top_level       |     0.350 |
+|   store         |     0.002 |
 |   wizard_hdmi   |     0.105 |
 |   wizard_migcam |     0.101 |
 +-----------------+-----------+

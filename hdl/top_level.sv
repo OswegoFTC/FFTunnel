@@ -7,7 +7,6 @@ module top_level
         output logic [15:0] led,
         // camera bus
         input wire [7:0]    camera_d, // 8 parallel data wires
-        output logic        cam_xclk, // XC driving camera
         input wire          cam_h_sync, // camera h_sync wire
         input wire          cam_v_sync, // camera v_sync wire
         input wire          cam_pclk, // camera pixel clock
@@ -72,9 +71,6 @@ module top_level
         .reset(0)
     );
 
-    // assign camera's xclk to pmod port: drive the operating clock of the camera!
-    // this port also is specifically set to high drive by the XDC file.
-    assign cam_xclk = clk_xc;
     //assign sys_rst_camera = btn[0]; //use for resetting camera side of logic
     always_ff @(posedge clk_pixel) begin
         rst_sync <= {rst_sync[0], (btn[0] || !clk_hdmi_locked)};
@@ -93,10 +89,11 @@ module top_level
 
     // rgb output values
     logic [7:0]     red,green,blue;
+    logic           active_draw_out, h_sync_out, v_sync_out;
 
-    assign red   = 8'hFF;
-    assign green = 8'h00;
-    assign blue  = 8'hFF;
+    // assign red   = 8'hFF;
+    // assign green = 8'h00;
+    // assign blue  = 8'hFF;
 
     // HDMI video signal generator
     video_sig_gen vsg(
@@ -110,6 +107,34 @@ module top_level
         .active_draw(active_draw_hdmi),
         .frame_count(frame_count_hdmi)
     );
+
+    logic [5:0] bar_index;
+    logic [7:0] bar_height;
+    logic       bar_valid;
+
+    bar_stim_gen stim (
+        .clk(clk_pixel), .rst(sys_rst_pixel),
+        .bar_index(bar_index), .bar_height(bar_height), .bar_valid(bar_valid)
+    );
+
+    logic [5:0] bar_rd_index;
+    logic [7:0] bar_rd_height;
+    bar_store store (
+        .clk(clk_pixel), .rst(sys_rst_pixel),
+        .bar_index(bar_index), .bar_height(bar_height), .bar_valid(bar_valid),
+        .frame_latch(new_frame_hdmi),
+        .rd_index(bar_rd_index), .rd_height(bar_rd_height)
+    );
+
+    bar_graph_renderer render (
+        .clk(clk_pixel), .rst(sys_rst_pixel),
+        .h_count(h_count_hdmi), .v_count(v_count_hdmi),
+        .active_draw(active_draw_hdmi), .h_sync(h_sync_hdmi), .v_sync(v_sync_hdmi),
+        .bar_rd_index(bar_rd_index), .bar_rd_height(bar_rd_height),
+        .red(red), .green(green), .blue(blue),
+        .out_active_draw(active_draw_out), .out_h_sync(h_sync_out), .out_v_sync(v_sync_out)
+    );
+
 
     // HDMI Output: just like before!
 
@@ -125,19 +150,19 @@ module top_level
     tmds_encoder tmds_red (
         .clk(clk_pixel), .rst(sys_rst_pixel),
         .video_data(red), .control(2'b0),
-        .video_enable(active_draw_hdmi),
+        .video_enable(active_draw_out),
         .tmds(tmds_10b[2])
     );
     tmds_encoder tmds_green (
         .clk(clk_pixel), .rst(sys_rst_pixel),
         .video_data(green), .control(2'b0),
-        .video_enable(active_draw_hdmi),
+        .video_enable(active_draw_out),
         .tmds(tmds_10b[1])
     );
     tmds_encoder tmds_blue (
         .clk(clk_pixel), .rst(sys_rst_pixel),
         .video_data(blue), .control({v_sync_hdmi, h_sync_hdmi}),
-        .video_enable(active_draw_hdmi),
+        .video_enable(active_draw_out),
         .tmds(tmds_10b[0])
     );
 
