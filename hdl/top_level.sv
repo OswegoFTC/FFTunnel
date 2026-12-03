@@ -36,7 +36,6 @@ module top_level
     // shut up those RGBs
     assign rgb0     = 3'b0;
     assign rgb1     = 3'b0;
-    assign cam_xclk = 1'b0;
     assign ss0_an   = 4'hF;
     assign ss1_an   = 4'hF;
     assign ss0_c    = 7'h7F;
@@ -52,6 +51,7 @@ module top_level
     logic clk_hdmi_locked;
 
     logic          clk_100_passthrough;
+    logic clk_camera, clk_camera_locked, clk_xc;
 
     // clocking wizards to generate the clock speeds we need for our different domains
     // clk_camera: 200MHz, fast enough to comfortably sample the cameera's PCLK (50MHz)
@@ -59,7 +59,8 @@ module top_level
         .sysclk(clk_100_passthrough),
         .clk_pixel(clk_pixel),
         .clk_tmds(clk_5x),
-        .reset(0)
+        .reset(0),
+        .locked(clk_hdmi_locked)
     );
 
     cw_fast_clk_wiz wizard_migcam(
