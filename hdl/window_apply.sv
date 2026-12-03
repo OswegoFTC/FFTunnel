@@ -7,13 +7,13 @@ module window_apply #(
     input wire signed [15:0] sample_in,
     input wire sample_valid,
     input wire sample_last,
-    input wire tready
+    input wire tready,
 
 
     output logic sample_ready,
     output logic signed [15:0] tdata,
     output logic tvalid,
-    output logic tlast,
+    output logic tlast
 );
 
     logic [9:0] sample_index;
@@ -21,7 +21,7 @@ module window_apply #(
     logic signed [15:0] sample_read;
     logic signed [15:0] sample_reg;
     logic signed [31:0] product;
-    
+
     logic valid_read;
     logic valid_reg;
     logic valid_product;
