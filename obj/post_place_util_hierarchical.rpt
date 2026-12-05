@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Dec  3 15:23:44 2026
+| Date         : Thu Dec  3 15:41:42 2026
 | Host         : eecs-digital-02 running 64-bit Ubuntu 24.04.5 LTS
 | Command      : report_utilization -file obj/post_place_util_hierarchical.rpt -hierarchical -hierarchical_depth 4 -hierarchical_min_primitive_count 0
 | Design       : top_level
@@ -22,15 +22,15 @@ Table of Contents
 +------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
 |                    Instance                    |               Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
 +------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
-| top_level                                      |                              (top) |       1582 |       1362 |       0 |  220 | 3233 |      0 |      8 |         14 |
+| top_level                                      |                              (top) |       1937 |       1702 |       0 |  235 | 3220 |      0 |      8 |         46 |
 |   (top_level)                                  |                              (top) |          2 |          2 |       0 |    0 |    8 |      0 |      0 |          0 |
 |   bars                                         |                      spectrum_bars |          0 |          0 |       0 |    0 |   15 |      0 |      0 |          0 |
 |   blue_ser                                     |                    tmds_serializer |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
-|   cdc                                          |                 audio_to_video_cdc |        177 |        177 |       0 |    0 |  227 |      0 |      1 |          0 |
-|     (cdc)                                      |                 audio_to_video_cdc |         40 |         40 |       0 |    0 |   15 |      0 |      0 |          0 |
-|     cdc_fifo                                   |                     xpm_fifo_async |        137 |        137 |       0 |    0 |  212 |      0 |      1 |          0 |
+|   cdc                                          |                 audio_to_video_cdc |        176 |        176 |       0 |    0 |  225 |      0 |      1 |          0 |
+|     (cdc)                                      |                 audio_to_video_cdc |         39 |         39 |       0 |    0 |   14 |      0 |      0 |          0 |
+|     cdc_fifo                                   |                     xpm_fifo_async |        137 |        137 |       0 |    0 |  211 |      0 |      1 |          0 |
 |       (cdc_fifo)                               |                     xpm_fifo_async |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
-|       gnuram_async_fifo.xpm_fifo_base_inst     |                      xpm_fifo_base |        137 |        137 |       0 |    0 |  212 |      0 |      1 |          0 |
+|       gnuram_async_fifo.xpm_fifo_base_inst     |                      xpm_fifo_base |        137 |        137 |       0 |    0 |  211 |      0 |      1 |          0 |
 |         (gnuram_async_fifo.xpm_fifo_base_inst) |                      xpm_fifo_base |          2 |          2 |       0 |    0 |   36 |      0 |      0 |          0 |
 |         gen_cdc_pntr.rd_pntr_cdc_dc_inst       |       xpm_cdc_gray__parameterized0 |         11 |         11 |       0 |    0 |   24 |      0 |      0 |          0 |
 |         gen_cdc_pntr.rd_pntr_cdc_inst          |                       xpm_cdc_gray |          9 |          9 |       0 |    0 |   21 |      0 |      0 |          0 |
@@ -47,23 +47,23 @@ Table of Contents
 |         wrp_inst                               |                 xpm_counter_updn_6 |         16 |         16 |       0 |    0 |    8 |      0 |      0 |          0 |
 |         wrpp1_inst                             | xpm_counter_updn__parameterized0_7 |         13 |         13 |       0 |    0 |    7 |      0 |      0 |          0 |
 |         wrpp2_inst                             |   xpm_counter_updn__parameterized1 |          6 |          6 |       0 |    0 |    7 |      0 |      0 |          0 |
-|         xpm_fifo_rst_inst                      |                       xpm_fifo_rst |         17 |         17 |       0 |    0 |   18 |      0 |      0 |          0 |
-|   fft                                          |                      fft_processor |        959 |        740 |       0 |  219 | 1637 |      0 |      5 |          6 |
-|     (fft)                                      |                      fft_processor |        143 |        143 |       0 |    0 |    4 |      0 |      0 |          0 |
-|     fft                                        |                             xfft_0 |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
-|       U0                                       |                 xfft_0xfft_v9_1_14 |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
-|         i_synth                                |             xfft_0xfft_v9_1_14_viv |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
+|         xpm_fifo_rst_inst                      |                       xpm_fifo_rst |         17 |         17 |       0 |    0 |   17 |      0 |      0 |          0 |
+|   fft                                          |                      fft_processor |        997 |        778 |       0 |  219 | 1637 |      0 |      5 |          6 |
+|     (fft)                                      |                      fft_processor |        182 |        182 |       0 |    0 |    4 |      0 |      0 |          0 |
+|     fft                                        |                             xfft_0 |        815 |        596 |       0 |  219 | 1633 |      0 |      5 |          6 |
+|       U0                                       |                 xfft_0xfft_v9_1_14 |        815 |        596 |       0 |  219 | 1633 |      0 |      5 |          6 |
+|         i_synth                                |             xfft_0xfft_v9_1_14_viv |        815 |        596 |       0 |  219 | 1633 |      0 |      5 |          6 |
 |   green_ser                                    |                  tmds_serializer_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
 |   i2s                                          |                             i2s_rx |          8 |          8 |       0 |    0 |   53 |      0 |      0 |          0 |
-|   mag                                          |              fft_magnitude_squared |        206 |        206 |       0 |    0 |  156 |      0 |      0 |          6 |
+|   mag                                          |              fft_magnitude_squared |        176 |        176 |       0 |    0 |  156 |      0 |      0 |          6 |
 |   red_ser                                      |                  tmds_serializer_1 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
-|   render                                       |                 bar_graph_renderer |          9 |          9 |       0 |    0 |   24 |      0 |      0 |          1 |
-|   sbuf                                         |                      sample_buffer |         25 |         25 |       0 |    0 |   25 |      0 |      1 |          0 |
-|   store                                        |                          bar_store |        142 |        142 |       0 |    0 | 1024 |      0 |      0 |          0 |
-|   tmds_blue                                    |                       tmds_encoder |          3 |          3 |       0 |    0 |   10 |      0 |      0 |          0 |
+|   render                                       |                    circle_renderer |        379 |        364 |       0 |   15 |  141 |      0 |      0 |         33 |
+|   sbuf                                         |                      sample_buffer |         24 |         24 |       0 |    0 |   25 |      0 |      1 |          0 |
+|   store                                        |                          bar_store |        124 |        124 |       0 |    0 |  896 |      0 |      0 |          0 |
+|   tmds_blue                                    |                       tmds_encoder |          2 |          2 |       0 |    0 |    8 |      0 |      0 |          0 |
 |   tmds_green                                   |                     tmds_encoder_2 |          3 |          3 |       0 |    0 |    7 |      0 |      0 |          0 |
-|   tmds_red                                     |                     tmds_encoder_3 |          3 |          3 |       0 |    0 |    7 |      0 |      0 |          0 |
-|   vsg                                          |                      video_sig_gen |         35 |         35 |       0 |    0 |   21 |      0 |      0 |          0 |
+|   tmds_red                                     |                     tmds_encoder_3 |          3 |          3 |       0 |    0 |    9 |      0 |      0 |          0 |
+|   vsg                                          |                      video_sig_gen |         33 |         33 |       0 |    0 |   21 |      0 |      0 |          0 |
 |   window                                       |                       window_apply |         10 |          9 |       0 |    1 |   18 |      0 |      1 |          1 |
 |     (window)                                   |                       window_apply |          9 |          8 |       0 |    1 |   15 |      0 |      0 |          1 |
 |     window_rom                                 |  xilinx_single_port_ram_read_first |          1 |          1 |       0 |    0 |    3 |      0 |      1 |          0 |
