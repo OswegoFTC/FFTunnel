@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Dec  3 15:41:59 2026
-| Host         : eecs-digital-02 running 64-bit Ubuntu 24.04.5 LTS
+| Date         : Tue Dec  8 13:52:29 2026
+| Host         : eecs-digital-17 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_drc -file obj/post_imp_drc.rpt
 | Design       : top_level
 | Device       : xc7s50csga324-1
@@ -24,11 +24,11 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max checks: <unlimited>
-             Checks found: 17
+             Checks found: 13
 +-----------+----------+-------------------+--------+
 | Rule      | Severity | Description       | Checks |
 +-----------+----------+-------------------+--------+
-| DPIP-1    | Warning  | Input pipelining  | 16     |
+| DPIP-1    | Warning  | Input pipelining  | 12     |
 | RTSTAT-10 | Warning  | No routable loads | 1      |
 +-----------+----------+-------------------+--------+
 
@@ -94,33 +94,12 @@ Input pipelining
 DSP mag/real_squared_reg input mag/real_squared_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
-DPIP-1#13 Warning
-Input pipelining  
-DSP render/r2_3_reg input render/r2_3_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
-Related violations: <none>
-
-DPIP-1#14 Warning
-Input pipelining  
-DSP render/r2_3_reg input render/r2_3_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
-Related violations: <none>
-
-DPIP-1#15 Warning
-Input pipelining  
-DSP render/sqx2_reg input render/sqx2_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
-Related violations: <none>
-
-DPIP-1#16 Warning
-Input pipelining  
-DSP render/sqx2_reg input render/sqx2_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
-Related violations: <none>
-
 RTSTAT-10#1 Warning
 No routable loads  
-19 net(s) have no routable loads. The problem bus(es) and/or net(s) are cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/doutb[0],
-cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/overflow,
-cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/rd_data_count[7:0],
-cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/underflow
-cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/wr_data_count[7:0].
+18 net(s) have no routable loads. The problem bus(es) and/or net(s) are features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/overflow,
+features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/rd_data_count[7:0],
+features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/underflow
+features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/wr_data_count[7:0].
 Related violations: <none>
 
 

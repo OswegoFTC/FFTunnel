@@ -208,29 +208,41 @@ module top_level
         .power_last()
     );
 
-    logic [5:0] bar_index_audio;
-    logic [7:0] bar_height_audio;
-    logic       bar_valid_audio, bar_ready_audio;
+    logic [7:0] bass_audio, mid_audio, treble_audio;
+    logic features_valid_audio, features_ready_audio;
 
-    spectrum_bars #(.SHIFT(29)) bars (
+    multi_band_peak_extractor #(.SHIFT(29)) bands (
         .clk(clk_100_passthrough), .rst(sys_rst_audio),
         .power_in(power_audio), .bin_in(bin_audio), .power_valid(power_valid_audio),
+        .features_ready(features_ready_audio),
         .power_ready(power_ready_audio),
-        .bar_ready(bar_ready_audio),
-        .bar_index(bar_index_audio), .bar_height(bar_height_audio), .bar_valid(bar_valid_audio)
+        .bass(bass_audio), .mid(mid_audio), .treble(treble_audio),
+        .features_valid(features_valid_audio)
     );
 
     // 100 MHz -> 74.25 MHz
+    logic [7:0] bass_px, mid_px, treble_px;
+    logic features_valid_px;
+
+    audio_features_cdc features_cdc (
+        .clk(clk_100_passthrough), .rst(sys_rst_audio),
+        .clk_pixel(clk_pixel), .rst_pixel(sys_rst_pixel),
+        .bass_in(bass_audio), .mid_in(mid_audio), .treble_in(treble_audio),
+        .features_valid_in(features_valid_audio),
+        .features_ready(features_ready_audio),
+        .bass_out(bass_px), .mid_out(mid_px), .treble_out(treble_px),
+        .features_valid_out(features_valid_px)
+    );
+
     logic [5:0] bar_index;
     logic [7:0] bar_height;
     logic       bar_valid;
 
-    audio_to_video_cdc cdc (
-        .clk(clk_100_passthrough), .rst(sys_rst_audio),
-        .clk_pixel(clk_pixel), .rst_pixel(sys_rst_pixel),
-        .bar_index_in(bar_index_audio), .bar_height_in(bar_height_audio),
-        .bar_valid_in(bar_valid_audio), .bar_ready(bar_ready_audio),
-        .bar_index_out(bar_index), .bar_height_out(bar_height), .bar_valid_out(bar_valid)
+    band_bars band_test (
+        .clk(clk_pixel), .rst(sys_rst_pixel),
+        .bass(bass_px), .mid(mid_px), .treble(treble_px),
+        .features_valid(features_valid_px),
+        .bar_index(bar_index), .bar_height(bar_height), .bar_valid(bar_valid)
     );
 
     //  Video Side (74.25 MHz)

@@ -12,7 +12,7 @@ module scale_level #(
     assign shifted = energy >> SHIFT; // shift right by SHIFT
 
 
-    always_comb begin.                // cap at 255 so a loud song can't overflow
+    always_comb begin                // cap at 255 so a loud song can't overflow
         if (shifted > 12'd255) level = 8'd255;
         else                   level = shifted[7:0];
     end
