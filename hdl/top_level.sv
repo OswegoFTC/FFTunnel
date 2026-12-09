@@ -234,36 +234,37 @@ module top_level
         .features_valid_out(features_valid_px)
     );
 
-    logic [5:0] bar_index;
-    logic [7:0] bar_height;
-    logic       bar_valid;
-
-    band_bars band_test (
-        .clk(clk_pixel), .rst(sys_rst_pixel),
-        .bass(bass_px), .mid(mid_px), .treble(treble_px),
-        .features_valid(features_valid_px),
-        .bar_index(bar_index), .bar_height(bar_height), .bar_valid(bar_valid)
-    );
-
     //  Video Side (74.25 MHz)
-    logic [5:0] bar_rd_index;
-    logic [7:0] bar_rd_height;
-    bar_store store (
+    logic [7:0] smooth_bass, smooth_mid, smooth_treble;
+
+    feature_smoothing #(.SHIFT(0), .ATTACK(1), .RELEASE(3)) smoothing (
         .clk(clk_pixel), .rst(sys_rst_pixel),
-        .bar_index(bar_index), .bar_height(bar_height), .bar_valid(bar_valid),
-        .frame_latch(new_frame_hdmi),
-        .rd_index(bar_rd_index), .rd_height(bar_rd_height)
+        .bass_energy({4'b0, bass_px}),
+        .mid_energy({4'b0, mid_px}),
+        .treble_energy({4'b0, treble_px}),
+        .features_valid(features_valid_px),
+        .smooth_bass(smooth_bass), .smooth_mid(smooth_mid), .smooth_treble(smooth_treble)
     );
 
-    bar_graph_renderer render (
+    logic [5:0] tunnel_offset, tunnel_thickness;
+    logic [7:0] tunnel_brightness;
+
+    animation_ctrl anim (
+        .clk(clk_pixel), .rst(sys_rst_pixel),
+        .new_frame(new_frame_hdmi),
+        .speed(sw[3:0]),
+        .smooth_bass(smooth_bass), .smooth_mid(smooth_mid), .smooth_treble(smooth_treble),
+        .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness)
+    );
+
+    tunnel_renderer tunnel (
         .clk(clk_pixel), .rst(sys_rst_pixel),
         .h_count(h_count_hdmi), .v_count(v_count_hdmi),
         .active_draw(active_draw_hdmi), .h_sync(h_sync_hdmi), .v_sync(v_sync_hdmi),
-        .bar_rd_index(bar_rd_index), .bar_rd_height(bar_rd_height),
+        .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness),
         .red(red), .green(green), .blue(blue),
         .out_active_draw(active_draw_out), .out_h_sync(h_sync_out), .out_v_sync(v_sync_out)
     );
-
 
     // HDMI Output: just like before!
 

@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date             : Tue Dec  8 13:52:28 2026
-| Host             : eecs-digital-17 running 64-bit Ubuntu 24.04.3 LTS
+| Date             : Tue Dec  8 14:36:50 2026
+| Host             : eecs-digital-07 running 64-bit Ubuntu 24.04.3 LTS
 | Command          : report_power -file obj/post_route_power.rpt
 | Design           : top_level
 | Device           : xc7s50csga324-1
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.479        |
+| Total On-Chip Power (W)  | 0.476        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.406        |
+| Dynamic (W)              | 0.403        |
 | Device Static (W)        | 0.073        |
 | Effective TJA (C/W)      | 4.9          |
 | Max Ambient (C)          | 82.6         |
@@ -52,22 +52,22 @@ Table of Contents
 +-------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
-| Clocks                  |     0.012 |        8 |       --- |             --- |
-| Slice Logic             |     0.009 |     6165 |       --- |             --- |
-|   LUT as Logic          |     0.006 |     1413 |     32600 |            4.33 |
-|   Register              |    <0.001 |     3322 |     65200 |            5.10 |
-|   CARRY4                |    <0.001 |      192 |      8150 |            2.36 |
-|   LUT as Shift Register |    <0.001 |      220 |      9600 |            2.29 |
-|   F7/F8 Muxes           |    <0.001 |      139 |     32600 |            0.43 |
-|   Others                |     0.000 |      361 |       --- |             --- |
-| Signals                 |     0.014 |     4909 |       --- |             --- |
+| Clocks                  |     0.011 |        8 |       --- |             --- |
+| Slice Logic             |     0.009 |     5268 |       --- |             --- |
+|   LUT as Logic          |     0.006 |     1499 |     32600 |            4.60 |
+|   CARRY4                |    <0.001 |      223 |      8150 |            2.74 |
+|   Register              |    <0.001 |     2356 |     65200 |            3.61 |
+|   LUT as Shift Register |    <0.001 |      222 |      9600 |            2.31 |
+|   F7/F8 Muxes           |    <0.001 |       43 |     32600 |            0.13 |
+|   Others                |     0.000 |      373 |       --- |             --- |
+| Signals                 |     0.013 |     4052 |       --- |             --- |
 | Block RAM               |     0.009 |        4 |        75 |            5.33 |
 | MMCM                    |     0.105 |        1 |         5 |           20.00 |
 | PLL                     |     0.101 |        1 |         5 |           20.00 |
-| DSPs                    |     0.013 |       14 |       120 |           11.67 |
-| I/O                     |     0.144 |       58 |       210 |           27.62 |
+| DSPs                    |     0.012 |       13 |       120 |           10.83 |
+| I/O                     |     0.143 |       62 |       210 |           29.52 |
 | Static Power            |     0.073 |          |           |                 |
-| Total                   |     0.479 |          |           |                 |
+| Total                   |     0.476 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -77,9 +77,9 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.075 |       0.064 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.072 |       0.062 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.124 |       0.112 |      0.013 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.044 |       0.043 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.043 |       0.042 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -149,17 +149,16 @@ Table of Contents
 +--------------------------------------------+-----------+
 | Name                                       | Power (W) |
 +--------------------------------------------+-----------+
-| top_level                                  |     0.406 |
-|   band_test                                |     0.001 |
+| top_level                                  |     0.403 |
 |   features_cdc                             |     0.002 |
-|     cdc_fifo                               |     0.001 |
-|       gnuram_async_fifo.xpm_fifo_base_inst |     0.001 |
-|   fft                                      |     0.035 |
-|     fft                                    |     0.035 |
-|       U0                                   |     0.035 |
-|   mag                                      |     0.009 |
-|   render                                   |     0.001 |
-|   store                                    |     0.003 |
+|     cdc_fifo                               |     0.002 |
+|       gnuram_async_fifo.xpm_fifo_base_inst |     0.002 |
+|   fft                                      |     0.034 |
+|     fft                                    |     0.034 |
+|       U0                                   |     0.034 |
+|   mag                                      |     0.010 |
+|   tunnel                                   |     0.002 |
+|     co                                     |     0.002 |
 |   window                                   |     0.001 |
 |   wizard_hdmi                              |     0.105 |
 |   wizard_migcam                            |     0.101 |
