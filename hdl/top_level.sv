@@ -246,16 +246,25 @@ module top_level
         .smooth_bass(smooth_bass), .smooth_mid(smooth_mid), .smooth_treble(smooth_treble)
     );
 
+    localparam QUIET = 16;
+    logic music_playing;
+    logic [3:0] tunnel_speed;
+    assign music_playing = (smooth_bass > QUIET) || (smooth_mid > QUIET) || (smooth_treble > QUIET);
+    assign tunnel_speed  = music_playing ? 4'd1 : 4'd0;
+
     logic [5:0] tunnel_offset, tunnel_thickness;
     logic [7:0] tunnel_brightness;
 
     animation_ctrl anim (
         .clk(clk_pixel), .rst(sys_rst_pixel),
         .new_frame(new_frame_hdmi),
-        .speed(sw[3:0]),
+        .speed(tunnel_speed),
         .smooth_bass(smooth_bass), .smooth_mid(smooth_mid), .smooth_treble(smooth_treble),
         .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness)
     );
+
+    logic [7:0] tunnel_red, tunnel_green, tunnel_blue;
+    logic tunnel_active_draw, tunnel_h_sync, tunnel_v_sync;
 
     tunnel_renderer tunnel(
         .new_frame(new_frame_hdmi),
@@ -272,12 +281,25 @@ module top_level
         .offset(tunnel_offset),
         .thickness(tunnel_thickness),
         .brightness(tunnel_brightness),
-        .red(red),
-        .green(green),
-        .blue(blue),
-        .out_active_draw(active_draw_out),
-        .out_h_sync(h_sync_out),
-        .out_v_sync(v_sync_out));
+        .red(tunnel_red),
+        .green(tunnel_green),
+        .blue(tunnel_blue),
+        .out_active_draw(tunnel_active_draw),
+        .out_h_sync(tunnel_h_sync),
+        .out_v_sync(tunnel_v_sync));
+
+    band_overlay #(.IN_DELAY(5)) meters (
+        .clk(clk_pixel), .rst(sys_rst_pixel),
+        .new_frame(new_frame_hdmi),
+        .h_count(h_count_hdmi), .v_count(v_count_hdmi),
+        .smooth_bass(smooth_bass), .smooth_mid(smooth_mid), .smooth_treble(smooth_treble),
+        .raw_bass(bass_px), .raw_mid(mid_px), .raw_treble(treble_px),
+        .tunnel_red(tunnel_red), .tunnel_green(tunnel_green), .tunnel_blue(tunnel_blue),
+        .tunnel_active_draw(tunnel_active_draw), .tunnel_h_sync(tunnel_h_sync),
+        .tunnel_v_sync(tunnel_v_sync),
+        .red(red), .green(green), .blue(blue),
+        .out_active_draw(active_draw_out), .out_h_sync(h_sync_out), .out_v_sync(v_sync_out)
+    );
 
     // HDMI Output: just like before!
 
