@@ -10,7 +10,7 @@ module bright_map (
     output logic [7:0] tint_green
 );
 // Purple rgb --> 192, 96, 255
-// Sky Blue rgb -> 96, 208, 255
+// Sky Blue rgb -> 98, 208, 255
     assign brightness = 8'd128 + (treble_q >> 1);
     // t is treble level
     assign tint_red   = 8'd192 - ((treble_q >> 2) + (treble_q >> 3)); // red = 192 - 3t/8   = 192 - ((t >> 2) + (t >> 3))

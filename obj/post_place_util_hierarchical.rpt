@@ -1,13 +1,13 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Dec 10 02:25:14 2026
-| Host         : eecs-digital-13 running 64-bit Ubuntu 24.04.3 LTS
+| Date         : Thu Dec 10 04:31:47 2026
+| Host         : eecs-digital-01 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_utilization -file obj/post_place_util_hierarchical.rpt -hierarchical -hierarchical_depth 4 -hierarchical_min_primitive_count 0
 | Design       : top_level
 | Device       : xc7s50csga324-1
 | Speed File   : -1
-| Design State : Physopt postPlace
+| Design State : Fully Placed
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Utilization Design Information
@@ -22,7 +22,7 @@ Table of Contents
 +------------------------------------------------+-------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
 |                    Instance                    |                Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
 +------------------------------------------------+-------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
-| top_level                                      |                               (top) |       6770 |       6536 |       0 |  234 | 3619 |      0 |      8 |         13 |
+| top_level                                      |                               (top) |       6778 |       6544 |       0 |  234 | 3618 |      0 |      8 |         13 |
 |   (top_level)                                  |                               (top) |          2 |          2 |       0 |    0 |    8 |      0 |      0 |          0 |
 |   anim                                         |                      animation_ctrl |        140 |        140 |       0 |    0 |   23 |      0 |      0 |          0 |
 |     bm                                         |                          bright_map |         20 |         20 |       0 |    0 |    0 |      0 |      0 |          0 |
@@ -30,11 +30,11 @@ Table of Contents
 |     phase_gen                                  |                           phase_acc |         10 |         10 |       0 |    0 |    6 |      0 |      0 |          0 |
 |   bands                                        |           multi_band_peak_extractor |          0 |          0 |       0 |    0 |   49 |      0 |      0 |          0 |
 |   blue_ser                                     |                     tmds_serializer |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
-|   features_cdc                                 |                  audio_features_cdc |        191 |        191 |       0 |    0 |  237 |      0 |      1 |          0 |
+|   features_cdc                                 |                  audio_features_cdc |        191 |        191 |       0 |    0 |  236 |      0 |      1 |          0 |
 |     (features_cdc)                             |                  audio_features_cdc |         54 |         54 |       0 |    0 |   25 |      0 |      0 |          0 |
-|     cdc_fifo                                   |                      xpm_fifo_async |        138 |        138 |       0 |    0 |  212 |      0 |      1 |          0 |
+|     cdc_fifo                                   |                      xpm_fifo_async |        137 |        137 |       0 |    0 |  211 |      0 |      1 |          0 |
 |       (cdc_fifo)                               |                      xpm_fifo_async |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
-|       gnuram_async_fifo.xpm_fifo_base_inst     |                       xpm_fifo_base |        138 |        138 |       0 |    0 |  212 |      0 |      1 |          0 |
+|       gnuram_async_fifo.xpm_fifo_base_inst     |                       xpm_fifo_base |        137 |        137 |       0 |    0 |  211 |      0 |      1 |          0 |
 |         (gnuram_async_fifo.xpm_fifo_base_inst) |                       xpm_fifo_base |          2 |          2 |       0 |    0 |   36 |      0 |      0 |          0 |
 |         gen_cdc_pntr.rd_pntr_cdc_dc_inst       |        xpm_cdc_gray__parameterized0 |         11 |         11 |       0 |    0 |   24 |      0 |      0 |          0 |
 |         gen_cdc_pntr.rd_pntr_cdc_inst          |                        xpm_cdc_gray |          9 |          9 |       0 |    0 |   21 |      0 |      0 |          0 |
@@ -44,14 +44,14 @@ Table of Contents
 |         gen_cdc_pntr.wpr_gray_reg_dc           | xpm_fifo_reg_vec__parameterized0_54 |          8 |          8 |       0 |    0 |    8 |      0 |      0 |          0 |
 |         gen_cdc_pntr.wr_pntr_cdc_dc_inst       |     xpm_cdc_gray__parameterized0__1 |         11 |         11 |       0 |    0 |   24 |      0 |      0 |          0 |
 |         gen_cdc_pntr.wr_pntr_cdc_inst          |                     xpm_cdc_gray__1 |          9 |          9 |       0 |    0 |   21 |      0 |      0 |          0 |
-|         gen_sdpram.xpm_memory_base_inst        |                     xpm_memory_base |          2 |          2 |       0 |    0 |    0 |      0 |      1 |          0 |
+|         gen_sdpram.xpm_memory_base_inst        |                     xpm_memory_base |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
 |         rdp_inst                               |                    xpm_counter_updn |         16 |         16 |       0 |    0 |    8 |      0 |      0 |          0 |
 |         rdpp1_inst                             |    xpm_counter_updn__parameterized0 |          8 |          8 |       0 |    0 |    7 |      0 |      0 |          0 |
 |         rst_d1_inst                            |                    xpm_fifo_reg_bit |          3 |          3 |       0 |    0 |    1 |      0 |      0 |          0 |
 |         wrp_inst                               |                 xpm_counter_updn_55 |         16 |         16 |       0 |    0 |    8 |      0 |      0 |          0 |
 |         wrpp1_inst                             | xpm_counter_updn__parameterized0_56 |         13 |         13 |       0 |    0 |    7 |      0 |      0 |          0 |
 |         wrpp2_inst                             |    xpm_counter_updn__parameterized1 |          6 |          6 |       0 |    0 |    7 |      0 |      0 |          0 |
-|         xpm_fifo_rst_inst                      |                        xpm_fifo_rst |         17 |         17 |       0 |    0 |   18 |      0 |      0 |          0 |
+|         xpm_fifo_rst_inst                      |                        xpm_fifo_rst |         17 |         17 |       0 |    0 |   17 |      0 |      0 |          0 |
 |   fft                                          |                       fft_processor |        959 |        740 |       0 |  219 | 1637 |      0 |      5 |          6 |
 |     (fft)                                      |                       fft_processor |        143 |        143 |       0 |    0 |    4 |      0 |      0 |          0 |
 |     fft                                        |                              xfft_0 |        816 |        597 |       0 |  219 | 1633 |      0 |      5 |          6 |
@@ -70,29 +70,29 @@ Table of Contents
 |   tmds_blue                                    |                        tmds_encoder |          4 |          4 |       0 |    0 |   14 |      0 |      0 |          0 |
 |   tmds_green                                   |                      tmds_encoder_2 |          3 |          3 |       0 |    0 |   14 |      0 |      0 |          0 |
 |   tmds_red                                     |                      tmds_encoder_3 |          4 |          4 |       0 |    0 |   14 |      0 |      0 |          0 |
-|   tunnel                                       |                     tunnel_renderer |       4841 |       4838 |       0 |    3 | 1248 |      0 |      0 |          0 |
+|   tunnel                                       |                     tunnel_renderer |       4847 |       4844 |       0 |    3 | 1248 |      0 |      0 |          0 |
 |     (tunnel)                                   |                     tunnel_renderer |         16 |         13 |       0 |    3 |   14 |      0 |      0 |          0 |
 |     am                                         |                             abs_max |          0 |          0 |       0 |    0 |    6 |      0 |      0 |          0 |
-|     cg                                         |                           coord_gen |        618 |        618 |       0 |    0 |   23 |      0 |      0 |          0 |
+|     cg                                         |                           coord_gen |        617 |        617 |       0 |    0 |   23 |      0 |      0 |          0 |
 |     co                                         |                           color_out |         47 |         47 |       0 |    0 |   24 |      0 |      0 |          0 |
-|     group_a                                    |                        circle_group |       2077 |       2077 |       0 |    0 |  587 |      0 |      0 |          0 |
+|     group_a                                    |                        circle_group |       2079 |       2079 |       0 |    0 |  587 |      0 |      0 |          0 |
 |       (group_a)                                |                        circle_group |         24 |         24 |       0 |    0 |   48 |      0 |      0 |          0 |
-|       ray0                                     |                       circle_ray_27 |        531 |        531 |       0 |    0 |  134 |      0 |      0 |          0 |
+|       ray0                                     |                       circle_ray_27 |        532 |        532 |       0 |    0 |  134 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_46 |         98 |         98 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_47 |        104 |        104 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         front                                  |                       tunnel_dot_48 |         97 |         97 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         front                                  |                       tunnel_dot_48 |         98 |         98 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_back                              |                       tunnel_dot_49 |        122 |        122 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         near_front                             |                       tunnel_dot_50 |        111 |        111 |       0 |    0 |   26 |      0 |      0 |          0 |
-|       ray1                                     |                       circle_ray_28 |        536 |        536 |       0 |    0 |  135 |      0 |      0 |          0 |
+|         near_front                             |                       tunnel_dot_50 |        110 |        110 |       0 |    0 |   26 |      0 |      0 |          0 |
+|       ray1                                     |                       circle_ray_28 |        539 |        539 |       0 |    0 |  135 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_41 |         98 |         98 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_42 |        129 |        129 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         front                                  |                       tunnel_dot_43 |         93 |         93 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         near_back                              |                       tunnel_dot_44 |        123 |        123 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         near_front                             |                       tunnel_dot_45 |         94 |         94 |       0 |    0 |   27 |      0 |      0 |          0 |
-|       ray2                                     |                       circle_ray_29 |        511 |        511 |       0 |    0 |  135 |      0 |      0 |          0 |
+|         near_back                              |                       tunnel_dot_44 |        124 |        124 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         near_front                             |                       tunnel_dot_45 |         95 |         95 |       0 |    0 |   27 |      0 |      0 |          0 |
+|       ray2                                     |                       circle_ray_29 |        512 |        512 |       0 |    0 |  135 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_36 |         99 |         99 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         far_front                              |                       tunnel_dot_37 |        111 |        111 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         front                                  |                       tunnel_dot_38 |         79 |         79 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         far_front                              |                       tunnel_dot_37 |        112 |        112 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         front                                  |                       tunnel_dot_38 |         80 |         80 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_back                              |                       tunnel_dot_39 |        137 |        137 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_front                             |                       tunnel_dot_40 |         87 |         87 |       0 |    0 |   27 |      0 |      0 |          0 |
 |       ray3                                     |                       circle_ray_30 |        479 |        479 |       0 |    0 |  135 |      0 |      0 |          0 |
@@ -101,24 +101,24 @@ Table of Contents
 |         front                                  |                       tunnel_dot_33 |         86 |         86 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_back                              |                       tunnel_dot_34 |        104 |        104 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_front                             |                       tunnel_dot_35 |         90 |         90 |       0 |    0 |   27 |      0 |      0 |          0 |
-|     group_b                                    |                      circle_group_4 |       2089 |       2089 |       0 |    0 |  587 |      0 |      0 |          0 |
+|     group_b                                    |                      circle_group_4 |       2091 |       2091 |       0 |    0 |  587 |      0 |      0 |          0 |
 |       (group_b)                                |                      circle_group_4 |         36 |         36 |       0 |    0 |   48 |      0 |      0 |          0 |
 |       ray0                                     |                          circle_ray |        531 |        531 |       0 |    0 |  134 |      0 |      0 |          0 |
-|         back                                   |                       tunnel_dot_22 |         97 |         97 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         back                                   |                       tunnel_dot_22 |         98 |         98 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_23 |        104 |        104 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         front                                  |                       tunnel_dot_24 |         98 |         98 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         near_back                              |                       tunnel_dot_25 |        122 |        122 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         near_back                              |                       tunnel_dot_25 |        121 |        121 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_front                             |                       tunnel_dot_26 |        111 |        111 |       0 |    0 |   26 |      0 |      0 |          0 |
-|       ray1                                     |                        circle_ray_5 |        538 |        538 |       0 |    0 |  135 |      0 |      0 |          0 |
+|       ray1                                     |                        circle_ray_5 |        536 |        536 |       0 |    0 |  135 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_17 |         98 |         98 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_18 |        129 |        129 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         front                                  |                       tunnel_dot_19 |         93 |         93 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         near_back                              |                       tunnel_dot_20 |        124 |        124 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         near_front                             |                       tunnel_dot_21 |         95 |         95 |       0 |    0 |   27 |      0 |      0 |          0 |
-|       ray2                                     |                        circle_ray_6 |        511 |        511 |       0 |    0 |  135 |      0 |      0 |          0 |
+|         near_back                              |                       tunnel_dot_20 |        123 |        123 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         near_front                             |                       tunnel_dot_21 |         94 |         94 |       0 |    0 |   27 |      0 |      0 |          0 |
+|       ray2                                     |                        circle_ray_6 |        513 |        513 |       0 |    0 |  135 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_12 |         99 |         99 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_13 |        112 |        112 |       0 |    0 |   27 |      0 |      0 |          0 |
-|         front                                  |                       tunnel_dot_14 |         79 |         79 |       0 |    0 |   27 |      0 |      0 |          0 |
+|         front                                  |                       tunnel_dot_14 |         80 |         80 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_back                              |                       tunnel_dot_15 |        136 |        136 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_front                             |                       tunnel_dot_16 |         87 |         87 |       0 |    0 |   27 |      0 |      0 |          0 |
 |       ray3                                     |                        circle_ray_7 |        479 |        479 |       0 |    0 |  135 |      0 |      0 |          0 |
@@ -129,7 +129,7 @@ Table of Contents
 |         near_front                             |                       tunnel_dot_11 |         90 |         90 |       0 |    0 |   27 |      0 |      0 |          0 |
 |     rc                                         |                            ring_cmp |          3 |          3 |       0 |    0 |    1 |      0 |      0 |          0 |
 |     rp                                         |                            ring_pos |          0 |          0 |       0 |    0 |    6 |      0 |      0 |          0 |
-|   vsg                                          |                       video_sig_gen |         43 |         43 |       0 |    0 |   21 |      0 |      0 |          0 |
+|   vsg                                          |                       video_sig_gen |         44 |         44 |       0 |    0 |   21 |      0 |      0 |          0 |
 |   window                                       |                        window_apply |         10 |          9 |       0 |    1 |   18 |      0 |      1 |          1 |
 |     (window)                                   |                        window_apply |          9 |          8 |       0 |    1 |   15 |      0 |      0 |          1 |
 |     window_rom                                 |   xilinx_single_port_ram_read_first |          1 |          1 |       0 |    0 |    3 |      0 |      1 |          0 |

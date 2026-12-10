@@ -43,10 +43,7 @@ set_property -dict {PACKAGE_PIN E15 IOSTANDARD LVCMOS33}  [ get_ports "i2s_sdata
 
 # new for week 6: avoid having Vivado freak out about clock domain crossing!
 
-set_max_delay -datapath_only 6 -from  [get_clocks clk_controller_clk_wiz_0] -to [get_clocks clk_pixel_cw_hdmi]
-set_max_delay -datapath_only 6 -from  [get_clocks clk_pixel_cw_hdmi] -to [get_clocks clk_controller_clk_wiz_0]
-set_max_delay -datapath_only 6 -from  [get_clocks clk_controller_clk_wiz_0] -to [get_clocks clk_camera_clk_wiz_0]
-set_max_delay -datapath_only 6 -from  [get_clocks clk_camera_clk_wiz_0] -to [get_clocks clk_controller_clk_wiz_0]
+set_clock_groups -asynchronous -group [get_clocks clk_100_cw_fast] -group [get_clocks {clk_pixel_cw_hdmi clk_tmds_cw_hdmi}]
 
 # USER GREEN LEDS
 

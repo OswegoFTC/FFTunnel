@@ -24,13 +24,7 @@ module top_level
         output logic [2:0]  hdmi_tx_n, //hdmi output signals (negatives) (blue, green, red)
         output logic        hdmi_clk_p, hdmi_clk_n //differential hdmi clock
     );
-    // Filename defining the commands we send to the camera on startup
-    localparam CAMERA_SETTINGS_FILE = "rom.mem";
-    // IF your camera feed comes out upside-down, download the alternate
-    // memory file from the checkoff site, and replace "rom.mem" here
-    // with "rom_vflip.mem".
 
-    // shut up those RGBs
     assign rgb0     = 3'b0;
     assign rgb1     = 3'b0;
     assign ss0_an   = 4'hF;
@@ -40,7 +34,6 @@ module top_level
 
     // Clock and Reset Signals
     logic [1:0]    rst_sync;
-    logic          sys_rst_camera;
     logic          sys_rst_pixel;
 
     logic clk_pixel;          // 74.25 MHz
@@ -48,10 +41,8 @@ module top_level
     logic clk_hdmi_locked;
 
     logic          clk_100_passthrough;
-    logic clk_camera, clk_camera_locked, clk_xc;
 
     // clocking wizards to generate the clock speeds we need for our different domains
-    // clk_camera: 200MHz, fast enough to comfortably sample the cameera's PCLK (50MHz)
     cw_hdmi_clk_wiz wizard_hdmi(
         .sysclk(clk_100_passthrough),
         .clk_pixel(clk_pixel),
@@ -62,14 +53,10 @@ module top_level
 
     cw_fast_clk_wiz wizard_migcam(
         .clk_in1(clk_100mhz),
-        .clk_camera(clk_camera),
-        .locked(clk_camera_locked),
-        .clk_xc(clk_xc),
         .clk_100(clk_100_passthrough),
         .reset(0)
     );
 
-    //assign sys_rst_camera = btn[0]; //use for resetting camera side of logic
     always_ff @(posedge clk_pixel) begin
         rst_sync <= {rst_sync[0], (btn[0] || !clk_hdmi_locked)};
     end
@@ -89,9 +76,6 @@ module top_level
     logic [7:0]     red,green,blue;
     logic           active_draw_out, h_sync_out, v_sync_out;
 
-    // assign red   = 8'hFF;
-    // assign green = 8'h00;
-    // assign blue  = 8'hFF;
 
     // HDMI video signal generator
     video_sig_gen vsg(
@@ -102,8 +86,7 @@ module top_level
         .v_sync(v_sync_hdmi),
         .h_sync(h_sync_hdmi),
         .new_frame(new_frame_hdmi),
-        .active_draw(active_draw_hdmi),
-        .frame_count(frame_count_hdmi)
+        .active_draw(active_draw_hdmi)
     );
 
     // Audio Side (100 MHz, clk_100_passthrough)
@@ -305,7 +288,6 @@ module top_level
         .out_active_draw(active_draw_out), .out_h_sync(h_sync_out), .out_v_sync(v_sync_out)
     );
 
-    // HDMI Output: just like before!
 
     logic [9:0] tmds_10b [0:2]; //output of each TMDS encoder!
     logic       tmds_signal [2:0]; //output of each TMDS serializer!
@@ -337,7 +319,6 @@ module top_level
 
 
     //three tmds_serializers (blue, green, red):
-    //MISSING: two more serializers for the green and blue tmds signals.
     tmds_serializer red_ser(
         .clk_pixel(clk_pixel), .clk_5x(clk_5x), .rst(sys_rst_pixel),
         .tmds_in(tmds_10b[2]), .tmds_out(tmds_signal[2])
@@ -362,7 +343,7 @@ module top_level
     OBUFDS OBUFDS_red  (.I(tmds_signal[2]), .O(hdmi_tx_p[2]), .OB(hdmi_tx_n[2]));
     OBUFDS OBUFDS_clock(.I(clk_pixel), .O(hdmi_clk_p), .OB(hdmi_clk_n));
 
-    // a handful of debug signals for writing to registers
+    // debug signals for writing to registers
 
     assign led[0]    = clk_hdmi_locked;
     assign led[1]    = sys_rst_pixel;

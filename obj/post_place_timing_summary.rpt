@@ -1,13 +1,13 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Dec 10 02:25:14 2026
-| Host         : eecs-digital-13 running 64-bit Ubuntu 24.04.3 LTS
+| Date         : Thu Dec 10 04:31:47 2026
+| Host         : eecs-digital-01 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_timing_summary -file obj/post_place_timing_summary.rpt
 | Design       : top_level
 | Device       : 7s50-csga324
 | Speed File   : -1  PRODUCTION 1.23 2018-06-13
-| Design State : Physopt postPlace
+| Design State : Fully Placed
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
 Timing Summary Report
@@ -138,7 +138,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     -1.639      -48.511                     32                 8503       -0.578      -17.238                     35                 8503        0.538        0.000                       0                  4085  
+      0.666        0.000                      0                 8470       -0.075       -0.467                     18                 8470        0.538        0.000                       0                  4084  
 
 
 Timing constraints are not met.
@@ -167,8 +167,8 @@ gclk                   {0.000 4.000}        10.000          100.000
 Clock                      WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----                      -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
 gclk                                                                                                                                                                     2.000        0.000                       0                     1  
-  clk_100_cw_fast            1.117        0.000                      0                 6287       -0.029       -0.035                      3                 6287        3.000        0.000                       0                  2475  
-    clk_pixel_cw_hdmi        3.280        0.000                      0                 2184        0.056        0.000                      0                 2184        5.754        0.000                       0                  1595  
+  clk_100_cw_fast            0.666        0.000                      0                 6287       -0.075       -0.418                     17                 6287        3.000        0.000                       0                  2475  
+    clk_pixel_cw_hdmi        2.114        0.000                      0                 2183       -0.049       -0.049                      1                 2183        5.754        0.000                       0                  1594  
     clk_tmds_cw_hdmi                                                                                                                                                     0.538        0.000                       0                     8  
     clkfbout_cw_hdmi                                                                                                                                                    47.845        0.000                       0                     3  
   clkfbout_cw_fast                                                                                                                                                       7.845        0.000                       0                     3  
@@ -179,10 +179,8 @@ gclk                                                                            
 | -----------------
 ------------------------------------------------------------------------------------------------
 
-From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
-----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
-clk_pixel_cw_hdmi  clk_100_cw_fast         -1.639      -24.243                     16                   16       -0.573       -8.550                     16                   16  
-clk_100_cw_fast    clk_pixel_cw_hdmi       -1.587      -24.268                     16                   16       -0.578       -8.653                     16                   16  
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
 
 
 ------------------------------------------------------------------------------------------------
@@ -229,15 +227,15 @@ High Pulse Width  Slow    PLLE2_ADV/CLKIN1  n/a            2.000         4.000  
 From Clock:  clk_100_cw_fast
   To Clock:  clk_100_cw_fast
 
-Setup :            0  Failing Endpoints,  Worst Slack        1.117ns,  Total Violation        0.000ns
-Hold  :            3  Failing Endpoints,  Worst Slack       -0.029ns,  Total Violation       -0.035ns
+Setup :            0  Failing Endpoints,  Worst Slack        0.666ns,  Total Violation        0.000ns
+Hold  :           17  Failing Endpoints,  Worst Slack       -0.075ns,  Total Violation       -0.418ns
 PW    :            0  Failing Endpoints,  Worst Slack        3.000ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             1.117ns  (required time - arrival time)
+Slack (MET) :             0.666ns  (required time - arrival time)
   Source:                 <hidden>
                             (rising edge-triggered cell FDRE clocked by clk_100_cw_fast  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            mag/imag_squared_reg[19]__0/D
@@ -245,12 +243,12 @@ Slack (MET) :             1.117ns  (required time - arrival time)
   Path Group:             clk_100_cw_fast
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (clk_100_cw_fast rise@10.000ns - clk_100_cw_fast rise@0.000ns)
-  Data Path Delay:        8.808ns  (logic 4.625ns (52.509%)  route 4.183ns (47.491%))
-  Logic Levels:           12  (CARRY4=6 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.110ns (DCD - SCD + CPR)
+  Data Path Delay:        9.283ns  (logic 4.790ns (51.600%)  route 4.493ns (48.400%))
+  Logic Levels:           12  (CARRY4=7 LUT2=1 LUT3=2 LUT6=2)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    -2.113ns = ( 7.887 - 10.000 ) 
-    Source Clock Delay      (SCD):    -2.511ns
-    Clock Pessimism Removal (CPR):    -0.507ns
+    Source Clock Delay      (SCD):    -2.510ns
+    Clock Pessimism Removal (CPR):    -0.435ns
   Clock Uncertainty:      0.074ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Discrete Jitter          (DJ):    0.129ns
@@ -268,42 +266,43 @@ Slack (MET) :             1.117ns  (required time - arrival time)
                                                      -8.525    -5.832 r  wizard_migcam/plle2_adv_inst/CLKOUT0
                          net (fo=1, estimated)        1.660    -4.172    wizard_migcam/clk_100_cw_fast
     BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.096    -4.076 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     1.565    -2.511    <hidden>
-    SLICE_X38Y9          FDRE                                         r  <hidden>
+                         net (fo=2473, estimated)     1.566    -2.510    <hidden>
+    SLICE_X30Y7          FDRE                                         r  <hidden>
   -------------------------------------------------------------------    -------------------
-    SLICE_X38Y9          FDRE (Prop_fdre_C_Q)         0.478    -2.033 r  <hidden>
-                         net (fo=33, estimated)       1.197    -0.836    fft/m_axis_data_tdata[46]
-    SLICE_X31Y8          LUT6 (Prop_lut6_I0_O)        0.296    -0.540 r  fft/imag_squared0__0_carry__0_i_3/O
-                         net (fo=2, estimated)        0.590     0.050    fft/bbstub_m_axis_data_tdata[56][1]
-    SLICE_X30Y7          LUT6 (Prop_lut6_I0_O)        0.124     0.174 r  fft/imag_squared0__0_carry__0_i_7/O
-                         net (fo=1, routed)           0.000     0.174    mag/imag_squared0__132_carry_i_2_1[1]
-    SLICE_X30Y7          CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.533     0.707 r  mag/imag_squared0__0_carry__0/CO[3]
+    SLICE_X30Y7          FDRE (Prop_fdre_C_Q)         0.478    -2.032 r  <hidden>
+                         net (fo=35, estimated)       1.180    -0.852    fft/m_axis_data_tdata[47]
+    SLICE_X30Y3          LUT6 (Prop_lut6_I1_O)        0.298    -0.554 r  fft/imag_squared0__0_carry__0_i_3/O
+                         net (fo=2, estimated)        0.587     0.033    fft/bbstub_m_axis_data_tdata[56][1]
+    SLICE_X28Y3          LUT6 (Prop_lut6_I0_O)        0.124     0.157 r  fft/imag_squared0__0_carry__0_i_7/O
+                         net (fo=1, routed)           0.000     0.157    mag/imag_squared0__132_carry_i_2_1[1]
+    SLICE_X28Y3          CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     0.707 r  mag/imag_squared0__0_carry__0/CO[3]
                          net (fo=1, estimated)        0.000     0.707    mag/imag_squared0__0_carry__0_n_0
-    SLICE_X30Y8          CARRY4 (Prop_carry4_CI_O[2])
-                                                      0.239     0.946 r  mag/imag_squared0__0_carry__1/O[2]
-                         net (fo=3, estimated)        0.898     1.844    fft/O[2]
-    SLICE_X31Y11         LUT5 (Prop_lut5_I1_O)        0.301     2.145 r  fft/imag_squared0__105_carry__0_i_6/O
-                         net (fo=1, routed)           0.000     2.145    mag/imag_squared0__132_carry__1_i_3_1[0]
-    SLICE_X31Y11         CARRY4 (Prop_carry4_S[0]_O[2])
-                                                      0.547     2.692 r  mag/imag_squared0__105_carry__0/O[2]
-                         net (fo=2, estimated)        0.456     3.148    fft/imag_squared0__132_carry__2_0[0]
-    SLICE_X29Y11         LUT3 (Prop_lut3_I0_O)        0.302     3.450 r  fft/imag_squared0__132_carry__1_i_1/O
-                         net (fo=2, estimated)        0.363     3.813    fft/imag_squared0__34_carry__1[0]
-    SLICE_X28Y11         LUT4 (Prop_lut4_I0_O)        0.124     3.937 r  fft/imag_squared0__132_carry__1_i_5/O
-                         net (fo=1, routed)           0.000     3.937    mag/i__carry__2_i_4_1[0]
-    SLICE_X28Y11         CARRY4 (Prop_carry4_S[3]_CO[3])
-                                                      0.401     4.338 r  mag/imag_squared0__132_carry__1/CO[3]
-                         net (fo=1, estimated)        0.000     4.338    mag/imag_squared0__132_carry__1_n_0
-    SLICE_X28Y12         CARRY4 (Prop_carry4_CI_O[1])
-                                                      0.334     4.672 r  mag/imag_squared0__132_carry__2/O[1]
-                         net (fo=1, estimated)        0.679     5.351    mag/imag_squared0__1[17]
-    SLICE_X14Y13         LUT2 (Prop_lut2_I1_O)        0.303     5.654 r  mag/i__carry__3_i_3/O
-                         net (fo=1, routed)           0.000     5.654    mag/i__carry__3_i_3_n_0
-    SLICE_X14Y13         CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.643     6.297 r  mag/imag_squared0_inferred__0/i__carry__3/O[3]
-                         net (fo=1, routed)           0.000     6.297    mag/imag_squared00_out[19]
-    SLICE_X14Y13         FDRE                                         r  mag/imag_squared_reg[19]__0/D
+    SLICE_X28Y4          CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     1.041 r  mag/imag_squared0__0_carry__1/O[1]
+                         net (fo=4, estimated)        0.455     1.496    fft/O[1]
+    SLICE_X28Y5          LUT3 (Prop_lut3_I0_O)        0.303     1.799 r  fft/imag_squared0__105_carry_i_3/O
+                         net (fo=1, routed)           0.000     1.799    mag/imag_squared0__132_carry__0_i_3_1[1]
+    SLICE_X28Y5          CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.398     2.197 r  mag/imag_squared0__105_carry/CO[3]
+                         net (fo=1, estimated)        0.000     2.197    mag/imag_squared0__105_carry_n_0
+    SLICE_X28Y6          CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     2.419 r  mag/imag_squared0__105_carry__0/O[0]
+                         net (fo=2, estimated)        0.853     3.272    mag/imag_squared0__105_carry__0_n_7
+    SLICE_X12Y10         LUT3 (Prop_lut3_I0_O)        0.299     3.571 r  mag/imag_squared0__132_carry__1_i_3/O
+                         net (fo=2, estimated)        0.834     4.405    mag/imag_squared0__132_carry__1_i_3_n_0
+    SLICE_X15Y7          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     4.912 r  mag/imag_squared0__132_carry__1/CO[3]
+                         net (fo=1, estimated)        0.000     4.912    mag/imag_squared0__132_carry__1_n_0
+    SLICE_X15Y8          CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     5.246 r  mag/imag_squared0__132_carry__2/O[1]
+                         net (fo=1, estimated)        0.584     5.830    mag/imag_squared0__1[17]
+    SLICE_X15Y13         LUT2 (Prop_lut2_I1_O)        0.303     6.133 r  mag/i__carry__3_i_3/O
+                         net (fo=1, routed)           0.000     6.133    mag/i__carry__3_i_3_n_0
+    SLICE_X15Y13         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.640     6.773 r  mag/imag_squared0_inferred__0/i__carry__3/O[3]
+                         net (fo=1, routed)           0.000     6.773    mag/imag_squared00_out[19]
+    SLICE_X15Y13         FDRE                                         r  mag/imag_squared_reg[19]__0/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_100_cw_fast rise edge)
@@ -317,15 +316,15 @@ Slack (MET) :             1.117ns  (required time - arrival time)
                          net (fo=1, estimated)        1.577     6.348    wizard_migcam/clk_100_cw_fast
     BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.091     6.439 r  wizard_migcam/clkout1_buf/O
                          net (fo=2473, estimated)     1.448     7.887    mag/clk_100
-    SLICE_X14Y13         FDRE                                         r  mag/imag_squared_reg[19]__0/C
-                         clock pessimism             -0.507     7.379    
-                         clock uncertainty           -0.074     7.306    
-    SLICE_X14Y13         FDRE (Setup_fdre_C_D)        0.109     7.415    mag/imag_squared_reg[19]__0
+    SLICE_X15Y13         FDRE                                         r  mag/imag_squared_reg[19]__0/C
+                         clock pessimism             -0.435     7.451    
+                         clock uncertainty           -0.074     7.378    
+    SLICE_X15Y13         FDRE (Setup_fdre_C_D)        0.062     7.440    mag/imag_squared_reg[19]__0
   -------------------------------------------------------------------
-                         required time                          7.415    
-                         arrival time                          -6.297    
+                         required time                          7.440    
+                         arrival time                          -6.773    
   -------------------------------------------------------------------
-                         slack                                  1.117    
+                         slack                                  0.666    
 
 
 
@@ -333,7 +332,7 @@ Slack (MET) :             1.117ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -0.029ns  (arrival time - required time)
+Slack (VIOLATED) :        -0.075ns  (arrival time - required time)
   Source:                 <hidden>
                             (rising edge-triggered cell FDRE clocked by clk_100_cw_fast  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            <hidden>
@@ -341,11 +340,11 @@ Slack (VIOLATED) :        -0.029ns  (arrival time - required time)
   Path Group:             clk_100_cw_fast
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk_100_cw_fast rise@0.000ns - clk_100_cw_fast rise@0.000ns)
-  Data Path Delay:        0.417ns  (logic 0.141ns (33.839%)  route 0.276ns (66.161%))
+  Data Path Delay:        0.371ns  (logic 0.164ns (44.209%)  route 0.207ns (55.791%))
   Logic Levels:           0  
   Clock Path Skew:        0.263ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    -0.326ns
-    Source Clock Delay      (SCD):    -0.538ns
+    Destination Clock Delay (DCD):    -0.324ns
+    Source Clock Delay      (SCD):    -0.536ns
     Clock Pessimism Removal (CPR):    -0.051ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -360,12 +359,12 @@ Slack (VIOLATED) :        -0.029ns  (arrival time - required time)
                                                      -2.564    -1.827 r  wizard_migcam/plle2_adv_inst/CLKOUT0
                          net (fo=1, estimated)        0.700    -1.127    wizard_migcam/clk_100_cw_fast
     BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026    -1.101 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     0.563    -0.538    <hidden>
-    SLICE_X40Y7          FDRE                                         r  <hidden>
+                         net (fo=2473, estimated)     0.565    -0.536    <hidden>
+    SLICE_X38Y1          FDRE                                         r  <hidden>
   -------------------------------------------------------------------    -------------------
-    SLICE_X40Y7          FDRE (Prop_fdre_C_Q)         0.141    -0.397 r  <hidden>
-                         net (fo=1, estimated)        0.276    -0.122    <hidden>
-    SLICE_X34Y8          SRL16E                                       r  <hidden>
+    SLICE_X38Y1          FDRE (Prop_fdre_C_Q)         0.164    -0.372 r  <hidden>
+                         net (fo=1, estimated)        0.207    -0.165    <hidden>
+    SLICE_X34Y1          SRL16E                                       r  <hidden>
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_100_cw_fast rise edge)
@@ -378,16 +377,16 @@ Slack (VIOLATED) :        -0.029ns  (arrival time - required time)
                                                      -2.875    -1.923 r  wizard_migcam/plle2_adv_inst/CLKOUT0
                          net (fo=1, estimated)        0.737    -1.186    wizard_migcam/clk_100_cw_fast
     BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029    -1.157 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     0.831    -0.326    <hidden>
-    SLICE_X34Y8          SRL16E                                       r  <hidden>
-                         clock pessimism              0.051    -0.275    
-    SLICE_X34Y8          SRL16E (Hold_srl16e_CLK_D)
-                                                      0.183    -0.092    <hidden>
+                         net (fo=2473, estimated)     0.833    -0.324    <hidden>
+    SLICE_X34Y1          SRL16E                                       r  <hidden>
+                         clock pessimism              0.051    -0.273    
+    SLICE_X34Y1          SRL16E (Hold_srl16e_CLK_D)
+                                                      0.183    -0.090    <hidden>
   -------------------------------------------------------------------
-                         required time                          0.092    
-                         arrival time                          -0.122    
+                         required time                          0.090    
+                         arrival time                          -0.165    
   -------------------------------------------------------------------
-                         slack                                 -0.029    
+                         slack                                 -0.075    
 
 
 
@@ -401,7 +400,7 @@ Period(ns):         10.000
 Sources:            { wizard_migcam/plle2_adv_inst/CLKOUT0 }
 
 Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
-Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.944         10.000      7.056      RAMB18_X1Y1      <hidden>
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.944         10.000      7.056      RAMB18_X1Y2      <hidden>
 Max Period        n/a     MMCME2_ADV/CLKIN1   n/a            100.000       10.000      90.000     MMCME2_ADV_X1Y0  wizard_hdmi/mmcm_adv_inst/CLKIN1
 Low Pulse Width   Slow    MMCME2_ADV/CLKIN1   n/a            2.000         5.000       3.000      MMCME2_ADV_X1Y0  wizard_hdmi/mmcm_adv_inst/CLKIN1
 High Pulse Width  Slow    MMCME2_ADV/CLKIN1   n/a            2.000         5.000       3.000      MMCME2_ADV_X1Y0  wizard_hdmi/mmcm_adv_inst/CLKIN1
@@ -412,28 +411,28 @@ High Pulse Width  Slow    MMCME2_ADV/CLKIN1   n/a            2.000         5.000
 From Clock:  clk_pixel_cw_hdmi
   To Clock:  clk_pixel_cw_hdmi
 
-Setup :            0  Failing Endpoints,  Worst Slack        3.280ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.056ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        2.114ns,  Total Violation        0.000ns
+Hold  :            1  Failing Endpoint ,  Worst Slack       -0.049ns,  Total Violation       -0.049ns
 PW    :            0  Failing Endpoints,  Worst Slack        5.754ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             3.280ns  (required time - arrival time)
-  Source:                 tunnel/group_a/travel_reg[0]/C
+Slack (MET) :             2.114ns  (required time - arrival time)
+  Source:                 anim/latch/treble_q_reg[2]/C
                             (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Destination:            tunnel/group_a/ray1/far_front/x_reg[12]/D
+  Destination:            tunnel/co/red_reg[6]/D
                             (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
   Path Group:             clk_pixel_cw_hdmi
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            13.468ns  (clk_pixel_cw_hdmi rise@13.468ns - clk_pixel_cw_hdmi rise@0.000ns)
-  Data Path Delay:        10.058ns  (logic 4.539ns (45.128%)  route 5.519ns (54.872%))
-  Logic Levels:           12  (CARRY4=7 LUT1=1 LUT2=1 LUT4=1 LUT5=1 LUT6=1)
-  Clock Path Skew:        -0.029ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    -2.116ns = ( 11.352 - 13.468 ) 
-    Source Clock Delay      (SCD):    -2.524ns
-    Clock Pessimism Removal (CPR):    -0.436ns
+  Data Path Delay:        11.066ns  (logic 4.139ns (37.403%)  route 6.927ns (62.597%))
+  Logic Levels:           10  (CARRY4=5 LUT2=1 LUT3=2 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.196ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -2.125ns = ( 11.343 - 13.468 ) 
+    Source Clock Delay      (SCD):    -2.445ns
+    Clock Pessimism Removal (CPR):    -0.515ns
   Clock Uncertainty:      0.210ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Discrete Jitter          (DJ):    0.414ns
@@ -456,43 +455,37 @@ Slack (MET) :             3.280ns  (required time - arrival time)
                                                      -3.393    -5.835 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
                          net (fo=1, estimated)        1.661    -4.174    wizard_hdmi/clk_pixel_cw_hdmi
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096    -4.078 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     1.554    -2.524    tunnel/group_a/clk_pixel
-    SLICE_X43Y28         FDRE                                         r  tunnel/group_a/travel_reg[0]/C
+                         net (fo=1593, estimated)     1.633    -2.445    anim/latch/clk_pixel
+    SLICE_X4Y12          FDRE                                         r  anim/latch/treble_q_reg[2]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X43Y28         FDRE (Prop_fdre_C_Q)         0.456    -2.068 f  tunnel/group_a/travel_reg[0]/Q
-                         net (fo=35, estimated)       1.567    -0.501    tunnel/group_a/ray1/far_front/x_reg[11]_4[0]
-    SLICE_X49Y42         LUT1 (Prop_lut1_I0_O)        0.152    -0.349 r  tunnel/group_a/ray1/far_front/y0_carry_i_6__9/O
-                         net (fo=1, estimated)        0.672     0.323    tunnel/group_a/ray1/far_front/y0_carry_i_6__9_n_0
-    SLICE_X52Y37         CARRY4 (Prop_carry4_CYINIT_O[0])
-                                                      0.718     1.041 f  tunnel/group_a/ray1/far_front/y0_carry_i_5__25/O[0]
-                         net (fo=34, estimated)       0.797     1.838    tunnel/group_a/ray1/far_front/travel_reg[0][0]
-    SLICE_X48Y36         LUT4 (Prop_lut4_I3_O)        0.295     2.133 r  tunnel/group_a/ray1/far_front/x[0]_i_8__4/O
-                         net (fo=1, routed)           0.000     2.133    tunnel/group_a/ray1/far_front/x[0]_i_8__4_n_0
-    SLICE_X48Y36         CARRY4 (Prop_carry4_S[0]_O[0])
-                                                      0.247     2.380 f  tunnel/group_a/ray1/far_front/x_reg[0]_i_3__0/O[0]
-                         net (fo=6, estimated)        0.539     2.919    tunnel/group_a/ray1/near_back/x10[0]
-    SLICE_X48Y31         LUT6 (Prop_lut6_I5_O)        0.299     3.218 f  tunnel/group_a/ray1/near_back/x0_carry_i_7__9/O
-                         net (fo=11, estimated)       0.992     4.210    tunnel/group_a/ray1/far_front/x_reg[11]_5[0]
-    SLICE_X53Y30         LUT5 (Prop_lut5_I4_O)        0.152     4.362 r  tunnel/group_a/ray1/far_front/x0_carry_i_6__17/O
-                         net (fo=1, estimated)        0.499     4.861    tunnel/group_a/ray1/far_front/x0_carry_i_6__17_n_0
-    SLICE_X54Y29         CARRY4 (Prop_carry4_DI[1]_CO[3])
-                                                      0.722     5.583 r  tunnel/group_a/ray1/far_front/x0_carry_i_5__2/CO[3]
-                         net (fo=1, estimated)        0.000     5.583    tunnel/group_a/ray1/far_front/x0_carry_i_5__2_n_0
-    SLICE_X54Y30         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.117     5.700 r  tunnel/group_a/ray1/far_front/x0_carry__0_i_5__2/CO[3]
-                         net (fo=1, estimated)        0.000     5.700    tunnel/group_a/ray1/far_front/x0_carry__0_i_5__2_n_0
-    SLICE_X54Y31         CARRY4 (Prop_carry4_CI_O[1])
-                                                      0.323     6.023 r  tunnel/group_a/ray1/far_front/x0_carry__1_i_1__9/O[1]
-                         net (fo=1, estimated)        0.453     6.476    tunnel/cg/x_reg[11][1]
-    SLICE_X56Y30         LUT2 (Prop_lut2_I1_O)        0.306     6.782 r  tunnel/cg/x0_carry__1_i_4__18/O
-                         net (fo=1, routed)           0.000     6.782    tunnel/group_a/ray1/far_front/x_reg[11]_1[1]
-    SLICE_X56Y30         CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.533     7.315 r  tunnel/group_a/ray1/far_front/x0_carry__1/CO[3]
-                         net (fo=1, estimated)        0.000     7.315    tunnel/group_a/ray1/far_front/x0_carry__1_n_0
-    SLICE_X56Y31         CARRY4 (Prop_carry4_CI_O[0])
-                                                      0.219     7.534 r  tunnel/group_a/ray1/far_front/x0_carry__2/O[0]
-                         net (fo=1, routed)           0.000     7.534    tunnel/group_a/ray1/far_front/x0_carry__2_n_7
-    SLICE_X56Y31         FDRE                                         r  tunnel/group_a/ray1/far_front/x_reg[12]/D
+    SLICE_X4Y12          FDRE (Prop_fdre_C_Q)         0.456    -1.989 r  anim/latch/treble_q_reg[2]/Q
+                         net (fo=23, estimated)       2.308     0.319    anim/latch/treble_q_reg[2]_0
+    SLICE_X10Y54         LUT2 (Prop_lut2_I0_O)        0.124     0.443 r  anim/latch/tint_red_carry_i_7/O
+                         net (fo=1, routed)           0.000     0.443    anim/bm/S[0]
+    SLICE_X10Y54         CARRY4 (Prop_carry4_S[0]_O[1])
+                                                      0.427     0.870 r  anim/bm/tint_red_carry/O[1]
+                         net (fo=20, estimated)       1.270     2.140    anim/bm/O[1]
+    SLICE_X14Y52         LUT4 (Prop_lut4_I0_O)        0.334     2.474 r  anim/bm/red[2]_i_42/O
+                         net (fo=1, estimated)        0.518     2.992    anim/bm/red[2]_i_42_n_0
+    SLICE_X12Y53         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.744     3.736 r  anim/bm/red_reg[2]_i_20/CO[3]
+                         net (fo=1, estimated)        0.000     3.736    tunnel/co/red[2]_i_11[0]
+    SLICE_X12Y54         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     4.051 r  tunnel/co/red_reg[6]_i_11/O[3]
+                         net (fo=3, estimated)        0.657     4.708    anim/latch/red_reg[6]_i_2_0[2]
+    SLICE_X13Y55         LUT3 (Prop_lut3_I0_O)        0.333     5.041 r  anim/latch/red[6]_i_14/O
+                         net (fo=2, estimated)        0.616     5.657    anim/latch/red[6]_i_14_n_0
+    SLICE_X10Y53         LUT6 (Prop_lut6_I3_O)        0.326     5.983 r  anim/latch/red[6]_i_6/O
+                         net (fo=2, estimated)        0.530     6.513    anim/latch/red[6]_i_6_n_0
+    SLICE_X11Y54         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.526     7.039 r  anim/latch/red_reg[6]_i_2/CO[3]
+                         net (fo=1, estimated)        0.000     7.039    anim/latch/red_reg[6]_i_2_n_0
+    SLICE_X11Y55         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     7.261 r  anim/latch/red_reg[7]_i_3/O[0]
+                         net (fo=2, estimated)        1.028     8.289    anim/latch/O[0]
+    SLICE_X8Y50          LUT3 (Prop_lut3_I2_O)        0.332     8.621 r  anim/latch/red[6]_i_1/O
+                         net (fo=1, routed)           0.000     8.621    tunnel/co/D[6]
+    SLICE_X8Y50          FDRE                                         r  tunnel/co/red_reg[6]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_pixel_cw_hdmi rise edge)
@@ -510,16 +503,16 @@ Slack (MET) :             3.280ns  (required time - arrival time)
                                                      -3.187     8.237 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
                          net (fo=1, estimated)        1.578     9.815    wizard_hdmi/clk_pixel_cw_hdmi
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     9.906 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     1.446    11.352    tunnel/group_a/ray1/far_front/clk_pixel
-    SLICE_X56Y31         FDRE                                         r  tunnel/group_a/ray1/far_front/x_reg[12]/C
-                         clock pessimism             -0.436    10.915    
-                         clock uncertainty           -0.210    10.706    
-    SLICE_X56Y31         FDRE (Setup_fdre_C_D)        0.109    10.815    tunnel/group_a/ray1/far_front/x_reg[12]
+                         net (fo=1593, estimated)     1.437    11.343    tunnel/co/clk_pixel
+    SLICE_X8Y50          FDRE                                         r  tunnel/co/red_reg[6]/C
+                         clock pessimism             -0.515    10.827    
+                         clock uncertainty           -0.210    10.618    
+    SLICE_X8Y50          FDRE (Setup_fdre_C_D)        0.118    10.736    tunnel/co/red_reg[6]
   -------------------------------------------------------------------
-                         required time                         10.815    
-                         arrival time                          -7.534    
+                         required time                         10.736    
+                         arrival time                          -8.621    
   -------------------------------------------------------------------
-                         slack                                  3.280    
+                         slack                                  2.114    
 
 
 
@@ -527,19 +520,19 @@ Slack (MET) :             3.280ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.056ns  (arrival time - required time)
+Slack (VIOLATED) :        -0.049ns  (arrival time - required time)
   Source:                 red_ser/pwup_rst_reg/C
                             (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Destination:            green_ser/secondary/RST
+  Destination:            blue_ser/primary/RST
                             (rising edge-triggered cell OSERDESE2 clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
   Path Group:             clk_pixel_cw_hdmi
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk_pixel_cw_hdmi rise@0.000ns - clk_pixel_cw_hdmi rise@0.000ns)
-  Data Path Delay:        0.734ns  (logic 0.183ns (24.949%)  route 0.551ns (75.051%))
+  Data Path Delay:        0.689ns  (logic 0.186ns (26.984%)  route 0.503ns (73.016%))
   Logic Levels:           1  (LUT2=1)
-  Clock Path Skew:        0.181ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    -0.159ns
-    Source Clock Delay      (SCD):    -0.517ns
+  Clock Path Skew:        0.179ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.158ns
+    Source Clock Delay      (SCD):    -0.514ns
     Clock Pessimism Removal (CPR):    0.177ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -559,14 +552,14 @@ Slack (MET) :             0.056ns  (arrival time - required time)
                                                      -1.321    -1.827 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
                          net (fo=1, estimated)        0.700    -1.127    wizard_hdmi/clk_pixel_cw_hdmi
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    -1.101 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     0.584    -0.517    red_ser/clk_pixel
-    SLICE_X5Y21          FDRE                                         r  red_ser/pwup_rst_reg/C
+                         net (fo=1593, estimated)     0.587    -0.514    red_ser/clk_pixel
+    SLICE_X0Y20          FDRE                                         r  red_ser/pwup_rst_reg/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X5Y21          FDRE (Prop_fdre_C_Q)         0.141    -0.376 r  red_ser/pwup_rst_reg/Q
-                         net (fo=1, estimated)        0.352    -0.025    red_ser/blue_ser/pwup_rst
-    SLICE_X5Y21          LUT2 (Prop_lut2_I1_O)        0.042     0.017 r  red_ser/primary_i_1/O
-                         net (fo=6, estimated)        0.199     0.216    green_ser/RST0
-    OLOGIC_X0Y21         OSERDESE2                                    r  green_ser/secondary/RST
+    SLICE_X0Y20          FDRE (Prop_fdre_C_Q)         0.141    -0.373 r  red_ser/pwup_rst_reg/Q
+                         net (fo=1, estimated)        0.258    -0.115    red_ser/blue_ser/pwup_rst
+    SLICE_X0Y20          LUT2 (Prop_lut2_I1_O)        0.045    -0.070 r  red_ser/primary_i_1/O
+                         net (fo=6, estimated)        0.245     0.175    blue_ser/RST0
+    OLOGIC_X0Y20         OSERDESE2                                    r  blue_ser/primary/RST
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_pixel_cw_hdmi rise edge)
@@ -584,16 +577,16 @@ Slack (MET) :             0.056ns  (arrival time - required time)
                                                      -1.631    -1.924 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
                          net (fo=1, estimated)        0.737    -1.187    wizard_hdmi/clk_pixel_cw_hdmi
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    -1.158 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     0.999    -0.159    green_ser/clk_pixel
-    OLOGIC_X0Y21         OSERDESE2                                    r  green_ser/secondary/CLKDIV
-                         clock pessimism             -0.177    -0.336    
-    OLOGIC_X0Y21         OSERDESE2 (Hold_oserdese2_CLKDIV_RST)
-                                                      0.497     0.161    green_ser/secondary
+                         net (fo=1593, estimated)     1.000    -0.158    blue_ser/clk_pixel
+    OLOGIC_X0Y20         OSERDESE2                                    r  blue_ser/primary/CLKDIV
+                         clock pessimism             -0.177    -0.335    
+    OLOGIC_X0Y20         OSERDESE2 (Hold_oserdese2_CLKDIV_RST)
+                                                      0.559     0.224    blue_ser/primary
   -------------------------------------------------------------------
-                         required time                         -0.161    
-                         arrival time                           0.216    
+                         required time                         -0.224    
+                         arrival time                           0.175    
   -------------------------------------------------------------------
-                         slack                                  0.056    
+                         slack                                 -0.049    
 
 
 
@@ -607,10 +600,10 @@ Period(ns):         13.468
 Sources:            { wizard_hdmi/mmcm_adv_inst/CLKOUT0 }
 
 Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
-Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.576         13.468      10.892     RAMB18_X0Y0      features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg/CLKARDCLK
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.576         13.468      10.892     RAMB18_X0Y4      features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg/CLKARDCLK
 Max Period        n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       13.468      199.892    MMCME2_ADV_X1Y0  wizard_hdmi/mmcm_adv_inst/CLKOUT0
-Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         6.734       5.754      SLICE_X10Y14     meters/h_pipe_reg[3][10]_srl4/CLK
-High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         6.734       5.754      SLICE_X10Y14     meters/h_pipe_reg[3][10]_srl4/CLK
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         6.734       5.754      SLICE_X6Y21      meters/h_pipe_reg[3][10]_srl4/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         6.734       5.754      SLICE_X6Y21      meters/h_pipe_reg[3][10]_srl4/CLK
 
 
 
@@ -680,308 +673,6 @@ Sources:            { wizard_migcam/plle2_adv_inst/CLKFBOUT }
 Check Type  Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
 Min Period  n/a     BUFG/I             n/a            2.155         10.000      7.845      BUFGCTRL_X0Y4   wizard_migcam/clkf_buf/I
 Max Period  n/a     PLLE2_ADV/CLKFBIN  n/a            52.633        10.000      42.633     PLLE2_ADV_X0Y0  wizard_migcam/plle2_adv_inst/CLKFBIN
-
-
-
----------------------------------------------------------------------------------------------------
-From Clock:  clk_pixel_cw_hdmi
-  To Clock:  clk_100_cw_fast
-
-Setup :           16  Failing Endpoints,  Worst Slack       -1.639ns,  Total Violation      -24.243ns
-Hold  :           16  Failing Endpoints,  Worst Slack       -0.573ns,  Total Violation       -8.550ns
----------------------------------------------------------------------------------------------------
-
-
-Max Delay Paths
---------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -1.639ns  (required time - arrival time)
-  Source:                 features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg_replica/C
-                            (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Destination:            features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/D
-                            (rising edge-triggered cell FDRE clocked by clk_100_cw_fast  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             clk_100_cw_fast
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            0.034ns  (clk_100_cw_fast rise@2330.000ns - clk_pixel_cw_hdmi rise@2329.966ns)
-  Data Path Delay:        0.990ns  (logic 0.456ns (46.061%)  route 0.534ns (53.939%))
-  Logic Levels:           0  
-  Clock Path Skew:        -0.115ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    -2.110ns = ( 2327.889 - 2330.000 ) 
-    Source Clock Delay      (SCD):    -2.510ns = ( 2327.457 - 2329.966 ) 
-    Clock Pessimism Removal (CPR):    -0.514ns
-  Clock Uncertainty:      0.506ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.329ns
-    Phase Error              (PE):    0.338ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_pixel_cw_hdmi rise edge)
-                                                   2329.966  2329.966 r  
-    N15                                               0.000  2329.966 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000  2329.966    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         1.440  2331.407 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        1.253  2332.660    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -8.525  2324.135 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        1.660  2325.795    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.096  2325.891 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     1.634  2327.525    wizard_hdmi/clk_100
-    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.393  2324.132 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        1.661  2325.792    wizard_hdmi/clk_pixel_cw_hdmi
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096  2325.888 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     1.568  2327.457    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/rd_clk
-    SLICE_X32Y0          FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg_replica/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X32Y0          FDRE (Prop_fdre_C_Q)         0.456  2327.913 r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.fifo_rd_rst_ic_reg_replica/Q
-                         net (fo=1, estimated)        0.534  2328.447    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/SR[0]_repN_alias
-    SLICE_X28Y0          FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_100_cw_fast rise edge)
-                                                   2330.000  2330.000 r  
-    N15                                               0.000  2330.000 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000  2330.000    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         1.370  2331.370 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        1.190  2332.561    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -7.790  2324.771 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        1.577  2326.347    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.091  2326.438 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     1.451  2327.889    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/dest_clk
-    SLICE_X28Y0          FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]/C
-                         clock pessimism             -0.514  2327.375    
-                         clock uncertainty           -0.506  2326.869    
-    SLICE_X28Y0          FDRE (Setup_fdre_C_D)       -0.062  2326.807    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/xpm_fifo_rst_inst/gen_rst_ic.rrst_wr_inst/syncstages_ff_reg[0]
-  -------------------------------------------------------------------
-                         required time                       2326.807    
-                         arrival time                       -2328.447    
-  -------------------------------------------------------------------
-                         slack                                 -1.639    
-
-
-
-
-
-Min Delay Paths
---------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -0.573ns  (arrival time - required time)
-  Source:                 features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/src_gray_ff_reg[0]/C
-                            (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Destination:            features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][0]/D
-                            (rising edge-triggered cell FDRE clocked by clk_100_cw_fast  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             clk_100_cw_fast
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk_100_cw_fast rise@0.000ns - clk_pixel_cw_hdmi rise@0.000ns)
-  Data Path Delay:        0.281ns  (logic 0.141ns (50.113%)  route 0.140ns (49.887%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.270ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    -0.319ns
-    Source Clock Delay      (SCD):    -0.533ns
-    Clock Pessimism Removal (CPR):    -0.056ns
-  Clock Uncertainty:      0.506ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.329ns
-    Phase Error              (PE):    0.338ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_pixel_cw_hdmi rise edge)
-                                                      0.000     0.000 r  
-    N15                                               0.000     0.000 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000     0.000    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         0.209     0.209 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        0.528     0.737    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -2.564    -1.827 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        0.700    -1.127    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026    -1.101 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     0.595    -0.506    wizard_hdmi/clk_100
-    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.321    -1.827 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        0.700    -1.127    wizard_hdmi/clk_pixel_cw_hdmi
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    -1.101 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     0.568    -0.533    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/src_clk
-    SLICE_X15Y1          FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/src_gray_ff_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X15Y1          FDRE (Prop_fdre_C_Q)         0.141    -0.392 r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/src_gray_ff_reg[0]/Q
-                         net (fo=1, estimated)        0.140    -0.252    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/async_path[0]
-    SLICE_X15Y2          FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][0]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_100_cw_fast rise edge)
-                                                      0.000     0.000 r  
-    N15                                               0.000     0.000 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000     0.000    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         0.396     0.396 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        0.556     0.952    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -2.875    -1.923 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        0.737    -1.186    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029    -1.157 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     0.838    -0.319    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/dest_clk
-    SLICE_X15Y2          FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][0]/C
-                         clock pessimism              0.056    -0.263    
-                         clock uncertainty            0.506     0.243    
-    SLICE_X15Y2          FDRE (Hold_fdre_C_D)         0.078     0.321    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][0]
-  -------------------------------------------------------------------
-                         required time                         -0.321    
-                         arrival time                          -0.252    
-  -------------------------------------------------------------------
-                         slack                                 -0.573    
-
-
-
-
-
----------------------------------------------------------------------------------------------------
-From Clock:  clk_100_cw_fast
-  To Clock:  clk_pixel_cw_hdmi
-
-Setup :           16  Failing Endpoints,  Worst Slack       -1.587ns,  Total Violation      -24.268ns
-Hold  :           16  Failing Endpoints,  Worst Slack       -0.578ns,  Total Violation       -8.653ns
----------------------------------------------------------------------------------------------------
-
-
-Max Delay Paths
---------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -1.587ns  (required time - arrival time)
-  Source:                 features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]/C
-                            (rising edge-triggered cell FDRE clocked by clk_100_cw_fast  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
-                            (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Path Group:             clk_pixel_cw_hdmi
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            0.034ns  (clk_pixel_cw_hdmi rise@1670.034ns - clk_100_cw_fast rise@1670.000ns)
-  Data Path Delay:        0.898ns  (logic 0.456ns (50.780%)  route 0.442ns (49.220%))
-  Logic Levels:           0  
-  Clock Path Skew:        -0.118ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    -2.108ns = ( 1667.925 - 1670.034 ) 
-    Source Clock Delay      (SCD):    -2.505ns = ( 1667.495 - 1670.000 ) 
-    Clock Pessimism Removal (CPR):    -0.514ns
-  Clock Uncertainty:      0.513ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.343ns
-    Phase Error              (PE):    0.338ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_100_cw_fast rise edge)
-                                                   1670.000  1670.000 r  
-    N15                                               0.000  1670.000 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000  1670.000    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         1.440  1671.440 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        1.253  1672.693    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -8.525  1664.168 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        1.660  1665.828    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.096  1665.924 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     1.571  1667.495    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_clk
-    SLICE_X9Y5           FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X9Y5           FDRE (Prop_fdre_C_Q)         0.456  1667.951 r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]/Q
-                         net (fo=1, estimated)        0.442  1668.393    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/async_path[5]
-    SLICE_X9Y2           FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_pixel_cw_hdmi rise edge)
-                                                   1670.034  1670.034 r  
-    N15                                               0.000  1670.034 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000  1670.034    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         1.370  1671.404 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        1.190  1672.594    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -7.790  1664.804 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        1.577  1666.381    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.091  1666.472 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     1.517  1667.989    wizard_hdmi/clk_100
-    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.187  1664.802 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        1.578  1666.380    wizard_hdmi/clk_pixel_cw_hdmi
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091  1666.471 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     1.454  1667.925    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_clk
-    SLICE_X9Y2           FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/C
-                         clock pessimism             -0.514  1667.411    
-                         clock uncertainty           -0.513  1666.898    
-    SLICE_X9Y2           FDRE (Setup_fdre_C_D)       -0.092  1666.806    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]
-  -------------------------------------------------------------------
-                         required time                       1666.806    
-                         arrival time                       -1668.393    
-  -------------------------------------------------------------------
-                         slack                                 -1.587    
-
-
-
-
-
-Min Delay Paths
---------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -0.578ns  (arrival time - required time)
-  Source:                 features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/src_gray_ff_reg[6]/C
-                            (rising edge-triggered cell FDRE clocked by clk_100_cw_fast  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][6]/D
-                            (rising edge-triggered cell FDRE clocked by clk_pixel_cw_hdmi  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Path Group:             clk_pixel_cw_hdmi
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk_pixel_cw_hdmi rise@0.000ns - clk_100_cw_fast rise@0.000ns)
-  Data Path Delay:        0.280ns  (logic 0.141ns (50.339%)  route 0.139ns (49.661%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.270ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    -0.290ns
-    Source Clock Delay      (SCD):    -0.504ns
-    Clock Pessimism Removal (CPR):    -0.056ns
-  Clock Uncertainty:      0.513ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.343ns
-    Phase Error              (PE):    0.338ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk_100_cw_fast rise edge)
-                                                      0.000     0.000 r  
-    N15                                               0.000     0.000 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000     0.000    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         0.209     0.209 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        0.528     0.737    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -2.564    -1.827 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        0.700    -1.127    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026    -1.101 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     0.597    -0.504    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/src_clk
-    SLICE_X3Y1           FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/src_gray_ff_reg[6]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y1           FDRE (Prop_fdre_C_Q)         0.141    -0.363 r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/src_gray_ff_reg[6]/Q
-                         net (fo=1, estimated)        0.139    -0.224    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/async_path[6]
-    SLICE_X0Y1           FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][6]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk_pixel_cw_hdmi rise edge)
-                                                      0.000     0.000 r  
-    N15                                               0.000     0.000 r  clk_100mhz (IN)
-                         net (fo=0)                   0.000     0.000    wizard_migcam/clk_100mhz
-    N15                  IBUF (Prop_ibuf_I_O)         0.396     0.396 r  wizard_migcam/clkin1_ibufg/O
-                         net (fo=1, estimated)        0.556     0.952    wizard_migcam/clk_in1_cw_fast
-    PLLE2_ADV_X0Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
-                                                     -2.875    -1.923 r  wizard_migcam/plle2_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        0.737    -1.186    wizard_migcam/clk_100_cw_fast
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029    -1.157 r  wizard_migcam/clkout1_buf/O
-                         net (fo=2473, estimated)     0.864    -0.293    wizard_hdmi/clk_100
-    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.631    -1.924 r  wizard_hdmi/mmcm_adv_inst/CLKOUT0
-                         net (fo=1, estimated)        0.737    -1.187    wizard_hdmi/clk_pixel_cw_hdmi
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    -1.158 r  wizard_hdmi/clkout1_buf/O
-                         net (fo=1594, estimated)     0.868    -0.290    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/dest_clk
-    SLICE_X0Y1           FDRE                                         r  features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][6]/C
-                         clock pessimism              0.056    -0.234    
-                         clock uncertainty            0.513     0.279    
-    SLICE_X0Y1           FDRE (Hold_fdre_C_D)         0.075     0.354    features_cdc/cdc_fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_dc_inst/dest_graysync_ff_reg[0][6]
-  -------------------------------------------------------------------
-                         required time                         -0.354    
-                         arrival time                          -0.224    
-  -------------------------------------------------------------------
-                         slack                                 -0.578    
-
-
 
 
 
