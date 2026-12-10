@@ -15,7 +15,9 @@ module animation_ctrl (
 
     output logic [5:0] offset,
     output logic [5:0] thickness,
-    output logic [7:0] brightness
+    output logic [7:0] brightness,
+    output logic [7:0] tint_red,
+    output logic [7:0] tint_green
 );
 
     logic [7:0] bass_q, mid_q, treble_q;
@@ -32,7 +34,7 @@ module animation_ctrl (
 
     push_map   pm (.bass_q(bass_q),     .push(push));
     thick_map  tm (.mid_q(mid_q),       .thickness(thickness));
-    bright_map bm (.treble_q(treble_q), .brightness(brightness));
+    bright_map bm (.treble_q(treble_q), .brightness(brightness), .tint_red(tint_red), .tint_green(tint_green));
 
     offset_add oa (.phase(phase), .push(push), .offset(offset));
 
