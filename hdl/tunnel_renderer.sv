@@ -41,28 +41,37 @@ module tunnel_renderer (
     logic               ring_on;
 
 
+    logic [5:0] cooldown;
     logic armed;
     logic loud_armed;
     logic slot;
     logic [1:0] pattern;
     logic [1:0] impact;
     logic launch;
-    assign launch = armed && bass >= 64;
+    assign launch = cooldown == 0 && bass >= 32;
+
 
     always_ff @(posedge clk) begin
         if (rst) begin
-            armed <= 1;
+            cooldown <= 0;
             loud_armed <= 1;
             slot <= 0;
             pattern <= 0;
             impact <= 0;
         end else if (new_frame) begin
             if (bass < 40) begin
-                armed <= 1;
                 loud_armed <= 1;
             end
+            if (cooldown != 0) begin
+                cooldown <= cooldown - 1'b1;
+            end
             if (launch) begin
-                armed <= 0;
+                // leave each group time to move out before reusing it
+                if (bass >= 160) begin
+                    cooldown <= 23;
+                end else begin
+                    cooldown <= 47;
+                end
                 slot <= !slot;
                 pattern <= pattern + 1'b1;
             end

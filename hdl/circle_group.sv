@@ -19,7 +19,7 @@ module circle_group (
     logic [1:0] pattern;
     logic mirror;
     logic active;
-    logic [14:0] enabled;
+    logic [19:0] enabled;
     integer n;
 
     always_ff @(posedge clk) begin
@@ -34,9 +34,9 @@ module circle_group (
             if (launch) begin
                 age <= 0;
                 travel <= 12;
-                // each extra 13 bass units adds one dot to this group
-                for (n = 0; n < 15; n = n + 1) begin
-                    enabled[n] <= bass >= 64 + 13*n;
+                // each extra 11 bass units adds one dot to this group
+                for (n = 0; n < 20; n = n + 1) begin
+                    enabled[n] <= bass >= 32 + 11*n;
                 end
                 pattern <= pattern_in;
                 mirror <= mirror_in;
@@ -98,7 +98,7 @@ module circle_group (
 
     logic [5:0] size;
     assign size = 3 + (age >> 1);
-    logic [14:0] dots;
+    logic [19:0] dots;
     logic hit;
     circle_ray ray0(
         .clk(clk),
@@ -108,10 +108,10 @@ module circle_group (
         .cy(y0),
         .radius(size),
         .dots({
+            dots[16],
             dots[12],
-            dots[9],
-            dots[6],
-            dots[3],
+            dots[8],
+            dots[4],
             dots[0]
         }));
 
@@ -123,10 +123,10 @@ module circle_group (
         .cy(y1),
         .radius(size),
         .dots({
+            dots[17],
             dots[13],
-            dots[10],
-            dots[7],
-            dots[4],
+            dots[9],
+            dots[5],
             dots[1]
         }));
 
@@ -138,11 +138,26 @@ module circle_group (
         .cy(y2),
         .radius(size >> 1),
         .dots({
+            dots[18],
             dots[14],
-            dots[11],
-            dots[8],
-            dots[5],
+            dots[10],
+            dots[6],
             dots[2]
+        }));
+
+    circle_ray ray3(
+        .clk(clk),
+        .dx(dx),
+        .dy(dy),
+        .cx(-x0),
+        .cy(y0),
+        .radius(size),
+        .dots({
+            dots[19],
+            dots[15],
+            dots[11],
+            dots[7],
+            dots[3]
         }));
 
     assign hit = |(dots & enabled);
