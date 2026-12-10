@@ -27,6 +27,9 @@ module tunnel_renderer (
     input  wire [5:0]  thickness,
     input  wire [7:0]  brightness,
 
+    input  wire [7:0]  tint_red,
+    input  wire [7:0]  tint_green,
+
     output logic [7:0] red,
     output logic [7:0] green,
     output logic [7:0] blue,
@@ -39,7 +42,6 @@ module tunnel_renderer (
     logic        [10:0] r;
     logic        [5:0]  q;
     logic               ring_on;
-
 
     logic [5:0] cooldown;
     logic armed;
@@ -54,6 +56,7 @@ module tunnel_renderer (
     always_ff @(posedge clk) begin
         if (rst) begin
             cooldown <= 0;
+            armed <= 1;
             loud_armed <= 1;
             slot <= 0;
             pattern <= 0;
@@ -64,6 +67,7 @@ module tunnel_renderer (
             end
             if (cooldown != 0) begin
                 cooldown <= cooldown - 1'b1;
+                armed <= 1;
             end
             if (launch) begin
                 cooldown <= 23;
@@ -140,6 +144,8 @@ module tunnel_renderer (
         .flash(impact == 2),
         .ring_on(ring_on),
         .brightness(brightness),
+        .tint_red(tint_red),
+        .tint_green(tint_green),
         .active_draw(ad_pipe[3] && !rst),
         .red(red),
         .green(green),

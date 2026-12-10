@@ -254,13 +254,15 @@ module top_level
 
     logic [5:0] tunnel_offset, tunnel_thickness;
     logic [7:0] tunnel_brightness;
+    logic [7:0] tunnel_tint_red, tunnel_tint_green;
 
     animation_ctrl anim (
         .clk(clk_pixel), .rst(sys_rst_pixel),
         .new_frame(new_frame_hdmi),
         .speed(tunnel_speed),
         .smooth_bass(smooth_bass), .smooth_mid(smooth_mid), .smooth_treble(smooth_treble),
-        .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness)
+        .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness),
+        .tint_red(tunnel_tint_red), .tint_green(tunnel_tint_green)
     );
 
     logic [7:0] tunnel_red, tunnel_green, tunnel_blue;
@@ -281,6 +283,8 @@ module top_level
         .offset(tunnel_offset),
         .thickness(tunnel_thickness),
         .brightness(tunnel_brightness),
+        .tint_red(tunnel_tint_red),
+        .tint_green(tunnel_tint_green),
         .red(tunnel_red),
         .green(tunnel_green),
         .blue(tunnel_blue),
