@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Dec 10 01:28:46 2026
-| Host         : eecs-digital-05 running 64-bit Ubuntu 24.04.3 LTS
+| Date         : Thu Dec 10 02:24:57 2026
+| Host         : eecs-digital-13 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_utilization -file obj/post_synth_util.rpt -hierarchical -hierarchical_depth 4 -hierarchical_min_primitive_count 0
 | Design       : top_level
 | Device       : xc7s50csga324-1
@@ -22,7 +22,7 @@ Table of Contents
 +------------------------------------------------+-------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
 |                    Instance                    |                Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
 +------------------------------------------------+-------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
-| top_level                                      |                               (top) |       7220 |       6873 |       0 |  347 | 3714 |      0 |      8 |         13 |
+| top_level                                      |                               (top) |       7226 |       6879 |       0 |  347 | 3719 |      0 |      8 |         13 |
 |   (top_level)                                  |                               (top) |          2 |          2 |       0 |    0 |    7 |      0 |      0 |          0 |
 |   anim                                         |                      animation_ctrl |        142 |        142 |       0 |    0 |   23 |      0 |      0 |          0 |
 |     bm                                         |                          bright_map |         21 |         21 |       0 |    0 |    0 |      0 |      0 |          0 |
@@ -61,7 +61,7 @@ Table of Contents
 |         i_synth                                |              xfft_0xfft_v9_1_14_viv |       1005 |        682 |       0 |  323 | 1736 |      0 |      5 |          6 |
 |   green_ser                                    |                   tmds_serializer_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
 |   i2s                                          |                              i2s_rx |          9 |          9 |       0 |    0 |   53 |      0 |      0 |          0 |
-|   mag                                          |               fft_magnitude_squared |        242 |        242 |       0 |    0 |  156 |      0 |      0 |          6 |
+|   mag                                          |               fft_magnitude_squared |        240 |        240 |       0 |    0 |  156 |      0 |      0 |          6 |
 |   meters                                       |                        band_overlay |        230 |        211 |       0 |   19 |   77 |      0 |      0 |          0 |
 |   red_ser                                      |                   tmds_serializer_1 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
 |   sbuf                                         |                       sample_buffer |         24 |         24 |       0 |    0 |   25 |      0 |      1 |          0 |
@@ -72,13 +72,13 @@ Table of Contents
 |   tmds_blue                                    |                        tmds_encoder |          4 |          4 |       0 |    0 |   14 |      0 |      0 |          0 |
 |   tmds_green                                   |                      tmds_encoder_2 |          3 |          3 |       0 |    0 |   14 |      0 |      0 |          0 |
 |   tmds_red                                     |                      tmds_encoder_3 |          4 |          4 |       0 |    0 |   14 |      0 |      0 |          0 |
-|   tunnel                                       |                     tunnel_renderer |       5070 |       5067 |       0 |    3 | 1243 |      0 |      0 |          0 |
-|     (tunnel)                                   |                     tunnel_renderer |         11 |          8 |       0 |    3 |    9 |      0 |      0 |          0 |
+|   tunnel                                       |                     tunnel_renderer |       5078 |       5075 |       0 |    3 | 1248 |      0 |      0 |          0 |
+|     (tunnel)                                   |                     tunnel_renderer |         16 |         13 |       0 |    3 |   14 |      0 |      0 |          0 |
 |     am                                         |                             abs_max |          0 |          0 |       0 |    0 |    6 |      0 |      0 |          0 |
 |     cg                                         |                           coord_gen |        618 |        618 |       0 |    0 |   23 |      0 |      0 |          0 |
 |     co                                         |                           color_out |         47 |         47 |       0 |    0 |   24 |      0 |      0 |          0 |
-|     group_a                                    |                        circle_group |       2193 |       2193 |       0 |    0 |  587 |      0 |      0 |          0 |
-|       (group_a)                                |                        circle_group |         23 |         23 |       0 |    0 |   48 |      0 |      0 |          0 |
+|     group_a                                    |                        circle_group |       2194 |       2194 |       0 |    0 |  587 |      0 |      0 |          0 |
+|       (group_a)                                |                        circle_group |         24 |         24 |       0 |    0 |   48 |      0 |      0 |          0 |
 |       ray0                                     |                       circle_ray_27 |        558 |        558 |       0 |    0 |  134 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_46 |        103 |        103 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_47 |        109 |        109 |       0 |    0 |   27 |      0 |      0 |          0 |
@@ -103,8 +103,8 @@ Table of Contents
 |         front                                  |                       tunnel_dot_33 |         91 |         91 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_back                              |                       tunnel_dot_34 |        109 |        109 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         near_front                             |                       tunnel_dot_35 |         95 |         95 |       0 |    0 |   27 |      0 |      0 |          0 |
-|     group_b                                    |                      circle_group_4 |       2204 |       2204 |       0 |    0 |  587 |      0 |      0 |          0 |
-|       (group_b)                                |                      circle_group_4 |         34 |         34 |       0 |    0 |   48 |      0 |      0 |          0 |
+|     group_b                                    |                      circle_group_4 |       2206 |       2206 |       0 |    0 |  587 |      0 |      0 |          0 |
+|       (group_b)                                |                      circle_group_4 |         36 |         36 |       0 |    0 |   48 |      0 |      0 |          0 |
 |       ray0                                     |                          circle_ray |        558 |        558 |       0 |    0 |  134 |      0 |      0 |          0 |
 |         back                                   |                       tunnel_dot_22 |        103 |        103 |       0 |    0 |   27 |      0 |      0 |          0 |
 |         far_front                              |                       tunnel_dot_23 |        109 |        109 |       0 |    0 |   27 |      0 |      0 |          0 |

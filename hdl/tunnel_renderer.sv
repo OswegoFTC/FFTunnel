@@ -50,7 +50,7 @@ module tunnel_renderer (
     logic [1:0] pattern;
     logic [1:0] impact;
     logic launch;
-    assign launch = cooldown == 0 && bass >= 32;
+    assign launch = cooldown == 0 && bass >= 192;
 
 
     always_ff @(posedge clk) begin
