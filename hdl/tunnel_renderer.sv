@@ -66,12 +66,7 @@ module tunnel_renderer (
                 cooldown <= cooldown - 1'b1;
             end
             if (launch) begin
-                // leave each group time to move out before reusing it
-                if (bass >= 160) begin
-                    cooldown <= 15;
-                end else begin
-                    cooldown <= 30;
-                end
+                cooldown <= 23;
                 slot <= !slot;
                 pattern <= pattern + 1'b1;
             end
