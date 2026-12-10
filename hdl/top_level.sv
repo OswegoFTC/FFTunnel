@@ -257,14 +257,27 @@ module top_level
         .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness)
     );
 
-    tunnel_renderer tunnel (
-        .clk(clk_pixel), .rst(sys_rst_pixel),
-        .h_count(h_count_hdmi), .v_count(v_count_hdmi),
-        .active_draw(active_draw_hdmi), .h_sync(h_sync_hdmi), .v_sync(v_sync_hdmi),
-        .offset(tunnel_offset), .thickness(tunnel_thickness), .brightness(tunnel_brightness),
-        .red(red), .green(green), .blue(blue),
-        .out_active_draw(active_draw_out), .out_h_sync(h_sync_out), .out_v_sync(v_sync_out)
-    );
+    tunnel_renderer tunnel(
+        .new_frame(new_frame_hdmi),
+        .bass(smooth_bass),
+        .mid(smooth_mid),
+        .treble(smooth_treble),
+        .clk(clk_pixel),
+        .rst(sys_rst_pixel),
+        .h_count(h_count_hdmi),
+        .v_count(v_count_hdmi),
+        .active_draw(active_draw_hdmi),
+        .h_sync(h_sync_hdmi),
+        .v_sync(v_sync_hdmi),
+        .offset(tunnel_offset),
+        .thickness(tunnel_thickness),
+        .brightness(tunnel_brightness),
+        .red(red),
+        .green(green),
+        .blue(blue),
+        .out_active_draw(active_draw_out),
+        .out_h_sync(h_sync_out),
+        .out_v_sync(v_sync_out));
 
     // HDMI Output: just like before!
 

@@ -18,6 +18,11 @@ module tunnel_renderer (
     input  wire        h_sync,
     input  wire        v_sync,
 
+    input wire new_frame,
+    input wire [7:0] bass,
+    input wire [7:0] mid,
+    input wire [7:0] treble,
+
     input  wire [5:0]  offset,
     input  wire [5:0]  thickness,
     input  wire [7:0]  brightness,
@@ -35,18 +40,106 @@ module tunnel_renderer (
     logic        [5:0]  q;
     logic               ring_on;
 
-    coord_gen cg (.clk(clk), .h_count(h_count), .v_count(v_count), .dx(dx), .dy(dy));
-    abs_max   am (.clk(clk), .dx(dx), .dy(dy), .r(r));
-    ring_pos  rp (.clk(clk), .r(r), .offset(offset), .q(q));
-    ring_cmp  rc (.clk(clk), .q(q), .thickness(thickness), .ring_on(ring_on));
+
+    logic armed;
+    logic loud_armed;
+    logic slot;
+    logic [1:0] pattern;
+    logic [1:0] impact;
+    logic launch;
+    assign launch = armed && bass >= 64;
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            armed <= 1;
+            loud_armed <= 1;
+            slot <= 0;
+            pattern <= 0;
+            impact <= 0;
+        end else if (new_frame) begin
+            if (bass < 40) begin
+                armed <= 1;
+                loud_armed <= 1;
+            end
+            if (launch) begin
+                armed <= 0;
+                slot <= !slot;
+                pattern <= pattern + 1'b1;
+            end
+            if (loud_armed && bass >= 192) begin
+                loud_armed <= 0;
+                impact <= 2;
+            end else if (impact != 0) begin
+                impact <= impact - 1'b1;
+            end
+        end
+    end
+
+    logic dot_a, dot_b, bright_a, bright_b;
+    circle_group group_a(
+        .clk(clk),
+        .rst(rst),
+        .new_frame(new_frame),
+        .launch(launch && !slot),
+        .pattern_in(pattern),
+        .mirror_in(treble > mid),
+        .bass(bass),
+        .dx(dx),
+        .dy(dy),
+        .circle_on(dot_a),
+        .bright(bright_a));
+    circle_group group_b(
+        .clk(clk),
+        .rst(rst),
+        .new_frame(new_frame),
+        .launch(launch && slot),
+        .pattern_in(pattern),
+        .mirror_in(treble > mid),
+        .bass(bass),
+        .dx(dx),
+        .dy(dy),
+        .circle_on(dot_b),
+        .bright(bright_b));
+
+    coord_gen cg(
+        .clk(clk),
+        .h_count(h_count),
+        .v_count(v_count),
+        .impact(impact),
+        .dx(dx),
+        .dy(dy));
+    abs_max am(
+        .clk(clk),
+        .dx(dx),
+        .dy(dy),
+        .r(r));
+    ring_pos rp(
+        .clk(clk),
+        .r(r),
+        .offset(offset),
+        .q(q));
+    ring_cmp rc(
+        .clk(clk),
+        .q(q),
+        .thickness(thickness),
+        .ring_on(ring_on));
 
     logic [3:0] ad_pipe;
-    always_ff @(posedge clk) ad_pipe <= {ad_pipe[2:0], active_draw};
+    always_ff @(posedge clk) begin
+        ad_pipe <= {ad_pipe[2:0], active_draw};
+    end
 
-    color_out co (
-        .clk(clk), .ring_on(ring_on), .brightness(brightness),
+    color_out co(
+        .clk(clk),
+        .circle_on(dot_a || dot_b),
+        .bright_dot(bright_a || bright_b),
+        .flash(impact == 2),
+        .ring_on(ring_on),
+        .brightness(brightness),
         .active_draw(ad_pipe[3] && !rst),
-        .red(red), .green(green), .blue(blue));
+        .red(red),
+        .green(green),
+        .blue(blue));
 
     logic [4:0] hs_pipe, vs_pipe, ad_out_pipe;
     always_ff @(posedge clk) begin
