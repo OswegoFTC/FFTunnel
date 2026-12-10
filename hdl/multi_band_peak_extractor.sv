@@ -65,7 +65,7 @@ module multi_band_peak_extractor #(
                         bass_peak <= height;
                     end
                 end
-                else if (bin_in <= 24) begin
+                else if (bin_in <= 42) begin
                     if (height > mid_peak) begin
                         mid_peak <= height;
                     end
